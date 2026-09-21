@@ -1,0 +1,40 @@
+From: Philip Taron <philip.taron@gmail.com>
+Date: Sat, 21 Mar 2026 10:14:26 -0700
+Subject: Fix msginit compatibility with gettext >= 1.0.
+
+gettext 1.0 changed msginit behavior: when the output PO file already
+exists, msginit now merges into it like msgmerge instead of failing
+with an error.  This breaks po4a because it passes an empty PO file as
+the output target; msginit merges into the empty file and produces a PO
+with stripped headers and corrupted content.
+
+Remove the output file before calling msginit when it exists and is
+empty, so that msginit always creates a fresh PO file with proper
+headers.
+
+* po4a: Before calling msginit, unlink the output file if it exists
+and is empty.
+
+See: https://github.com/mquinson/po4a/issues/636
+See: https://savannah.gnu.org/news/?id=10853
+
+Cherry-pick of upstream commit 4cf9c5b90fe8bba7fca48d51ef3885bd411b08ef
+---
+ po4a | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/po4a b/po4a
+index da73fad..56eb223 100755
+--- a/po4a
++++ b/po4a
+@@ -1875,6 +1875,10 @@ if ( not $po4a_opts{"no-update"} ) {
+                 }
+ 
+                 my $read_pot_filename = find_input_file($pot_filename);
++                # Remove the output file if it exists (e.g. as an empty file),
++                # because gettext >= 1.0's msginit merges into existing files
++                # instead of overwriting, producing broken PO headers.
++                unlink $outfile if ( -e $outfile && -z $outfile );
+                 my $cmd =
+                   "msginit$Config{_exe} -i \"$read_pot_filename\" --locale $lang -o \"$outfile\" --no-translator >$devnull";
+                 run_cmd($cmd);

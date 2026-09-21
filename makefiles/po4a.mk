@@ -3,12 +3,13 @@ $(error Use the main Makefile)
 endif
 
 SUBPROJECTS  += po4a
-PO4A_VERSION := 0.63
+PO4A_VERSION := 0.74
 DEB_PO4A_V   ?= $(PO4A_VERSION)
 
 po4a-setup: setup
 	$(call DOWNLOAD_FILES,$(BUILD_SOURCE),https://github.com/mquinson/po4a/releases/download/v$(PO4A_VERSION)/po4a-$(PO4A_VERSION).tar.gz)
 	$(call EXTRACT_TAR,po4a-$(PO4A_VERSION).tar.gz,po4a-$(PO4A_VERSION),po4a)
+	$(call DO_PATCH,po4a,po4a,-p1)
 
 ifneq ($(wildcard $(BUILD_WORK)/po4a/.build_complete),)
 po4a:
