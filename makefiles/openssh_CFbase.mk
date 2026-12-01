@@ -46,7 +46,7 @@ ifeq (,$(findstring ramdisk,$(MEMO_TARGET)))
 		check_for_libcrypt_before=1 \
 		$(OPENSSH_CONFIGURE_ARGS)
 	+$(MAKE) -C $(BUILD_WORK)/openssh \
-		SSHDLIBS="-lcrypt -lsandbox -lpam -ldl" \
+		SSHDLIBS="-lcrypt -lpam -ldl" \
 		CONFIG_FILE="$(MEMO_PREFIX)/etc/openssh.conf" \
 		piddir="$(MEMO_PREFIX)/var/run" \
 		PRIVSEP_PATH="$(MEMO_PREFIX)/var/empty"
