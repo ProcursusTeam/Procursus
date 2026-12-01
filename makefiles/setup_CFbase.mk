@@ -191,6 +191,16 @@ endif
 	@mkdir -p $(BUILD_BASE)/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include/c++
 	@cp -af $(TARGET_SYSROOT)/usr/include/c++/4.0.0 $(BUILD_BASE)/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include/c++/v1
 	@cp -af $(TARGET_SYSROOT)/usr/include/c++/4.0.0/arm-apple-darwin8/bits/* $(BUILD_BASE)/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include/c++/v1/bits/
+
+	@# Fixup PAGE_SIZE
+	@mkdir -p $(BUILD_BASE)/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include/mach/arm
+	@cp -af $(TARGET_SYSROOT)/usr/include/mach/arm/vm_param.h $(BUILD_BASE)/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include/mach/arm/vm_param.h
+	@echo "#define PAGE_MAX_SIZE PAGE_SIZE" >> $(BUILD_BASE)/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include/mach/arm/vm_param.h
+	@echo "#define PAGE_MAX_SHIFT 12" >> $(BUILD_BASE)/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include/mach/arm/vm_param.h
+
+	@# Fixup VM_FLAGS_OVERWRITE
+	@mkdir -p $(BUILD_BASE)/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include/mach/
+	@sed -E 's/#define VM_FLAGS_NO_CACHE	0x0010/#define VM_FLAGS_NO_CACHE	0x0010\n#define VM_FLAGS_OVERWRITE	0x4000/g' < $(TARGET_SYSROOT)/usr/include/mach/vm_statistics.h > $(BUILD_BASE)$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include/mach/vm_statistics.h
 endif
 
 ifneq ($(MEMO_QUIET),1)
