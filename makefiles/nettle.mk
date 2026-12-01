@@ -18,10 +18,18 @@ nettle:
 	@echo "Using previously built nettle."
 else
 nettle: nettle-setup libgmp10
+ifneq (,$(findstring armv6,$(MEMO_TARGET)))
+	cd $(BUILD_WORK)/nettle && ./configure -C \
+		$(DEFAULT_CONFIGURE_FLAGS) \
+		--disable-assembler \
+		CC_FOR_BUILD='$(shell command -v cc) $(CFLAGS_FOR_BUILD)' \
+		CPP_FOR_BUILD='$(shell command -v cc) -E $(CPPFLAGS_FOR_BUILD)'
+else
 	cd $(BUILD_WORK)/nettle && ./configure -C \
 		$(DEFAULT_CONFIGURE_FLAGS) \
 		CC_FOR_BUILD='$(shell command -v cc) $(CFLAGS_FOR_BUILD)' \
 		CPP_FOR_BUILD='$(shell command -v cc) -E $(CPPFLAGS_FOR_BUILD)'
+endif
 	+$(MAKE) -C $(BUILD_WORK)/nettle
 	+$(MAKE) -C $(BUILD_WORK)/nettle install \
 		DESTDIR=$(BUILD_STAGE)/nettle
