@@ -201,6 +201,10 @@ endif
 	@# Fixup VM_FLAGS_OVERWRITE
 	@mkdir -p $(BUILD_BASE)/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include/mach/
 	@sed -E 's/#define VM_FLAGS_NO_CACHE	0x0010/#define VM_FLAGS_NO_CACHE	0x0010\n#define VM_FLAGS_OVERWRITE	0x4000/g' < $(TARGET_SYSROOT)/usr/include/mach/vm_statistics.h > $(BUILD_BASE)$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include/mach/vm_statistics.h
+
+	@# Add strnlen
+	@cp -af $(TARGET_SYSROOT)/usr/include/string.h $(BUILD_BASE)/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include/string.h
+	echo "static inline size_t strnlen(const char *s, size_t len) {size_t i = 0;for (; i < len && s[i] != '\0'; ++i);return i;}" >> $(BUILD_BASE)/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include/string.h
 endif
 
 ifneq ($(MEMO_QUIET),1)
