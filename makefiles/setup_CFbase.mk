@@ -186,6 +186,11 @@ endif
 
 	@# Fixup libgcc
 	@cp -af $(TARGET_SYSROOT)/usr/lib/gcc/arm-apple-darwin9/4.0.1/libgcc.a $(BUILD_BASE)/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/lib/libgcc.a
+
+	@# Fixup C++
+	@mkdir -p $(BUILD_BASE)/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include/c++
+	@cp -af $(TARGET_SYSROOT)/usr/include/c++/4.0.0 $(BUILD_BASE)/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include/c++/v1
+	@cp -af $(TARGET_SYSROOT)/usr/include/c++/4.0.0/arm-apple-darwin8/bits/* $(BUILD_BASE)/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include/c++/v1/bits/
 endif
 
 ifneq ($(MEMO_QUIET),1)
