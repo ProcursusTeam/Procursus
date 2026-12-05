@@ -1,0 +1,27 @@
+--- a/Makefile
++++ b/Makefile
+@@ -87,7 +87,7 @@ endif
+ ## Install/uninstall tasks are here for use on *nix platform. On Windows, there is no equivalent.
+ 
+ DESTDIR :=
+-prefix  ?= /usr/local
++prefix  ?= @MEMO_PREFIX@@MEMO_SUB_PREFIX@
+ bindir  := ${prefix}/bin
+ datadir := ${prefix}/share
+ mandir  := ${datadir}/man
+--- a/script/build.go
++++ b/script/build.go
+@@ -67,7 +67,12 @@ var tasks = map[string]func(string) error{
+ 		return run(args...)
+ 	},
+ 	"manpages": func(_ string) error {
+-		return run("go", "run", "./cmd/gen-docs", "--man-page", "--doc-path", "./share/man/man1/")
++		err := run("go", "build", "-o", "bin/gen-docs", "./cmd/gen-docs")
++		if err != nil {
++			return err
++		}
++		_ = run("ldid", "-S", "bin/gen-docs")
++		return run("./bin/gen-docs", "--man-page", "--doc-path", "./share/man/man1/")
+ 	},
+ 	"clean": func(_ string) error {
+ 		return rmrf("bin", "share")
