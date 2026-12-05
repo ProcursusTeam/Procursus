@@ -1,18 +1,11 @@
-Description: use packaged lempar.c
- Look for lempar.c under the package directory.
-Author: Laszlo Boszormenyi (GCS) <gcs@debian.org>
-Last-Update: 2019-12-29
-
----
-
---- sqlite3-3.8.4.3.orig/tool/lemon.c
-+++ sqlite3-3.8.4.3/tool/lemon.c
-@@ -3540,6 +3540,8 @@ PRIVATE FILE *tplt_open(struct lemon *le
+--- sqlite-version-3.54.1.orig/tool/lemon.c	2026-10-16 09:45:20.000000000 -0500
++++ sqlite-version-3.54.1/tool/lemon.c	2026-12-05 03:14:28.716408114 -0600
+@@ -3797,6 +3797,8 @@
      tpltname = buf;
    }else if( access(templatename,004)==0 ){
      tpltname = templatename;
-+  }else if( access("/usr/share/lemon/lempar.c",004)==0 ){
-+    tpltname = "/usr/share/lemon/lempar.c";
++  }else if( access("@MEMO_PREFIX@@MEMO_SUB_PREFIX@/share/lemon/lempar.c",004)==0 ){
++    tpltname = "@MEMO_PREFIX@@MEMO_SUB_PREFIX@/share/lemon/lempar.c";
    }else{
-     tpltname = pathsearch(lemp->argv0,templatename,0);
+     toFree = tpltname = pathsearch(lemp->argv[0],templatename,0);
    }

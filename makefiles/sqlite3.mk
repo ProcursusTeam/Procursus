@@ -3,12 +3,12 @@ $(error Use the main Makefile)
 endif
 
 SUBPROJECTS      += sqlite3
-SQLITE3_VERSION  := 3.34.1
+SQLITE3_VERSION  := 3.54.1
 DEB_SQLITE3_V    ?= $(SQLITE3_VERSION)
 
 sqlite3-setup: setup
-	$(call DOWNLOAD_FILES,$(BUILD_SOURCE),http://deb.debian.org/debian/pool/main/s/sqlite3/sqlite3_$(SQLITE3_VERSION).orig.tar.xz)
-	$(call EXTRACT_TAR,sqlite3_$(SQLITE3_VERSION).orig.tar.xz,sqlite3-$(SQLITE3_VERSION),sqlite3)
+	$(call DOWNLOAD_FILES,$(BUILD_SOURCE),https://github.com/sqlite/sqlite/archive/refs/tags/version-$(SQLITE3_VERSION).tar.gz)
+	$(call EXTRACT_TAR,version-$(SQLITE3_VERSION).tar.gz,sqlite-version-$(SQLITE3_VERSION),sqlite3)
 
 	# I change the soversion here to allow installation to /$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/lib on iOS where libsqlite3 is already in the shared cache.
 	$(call DO_PATCH,sqlite3,sqlite3,-p1)
@@ -18,24 +18,23 @@ sqlite3:
 	@echo "Using previously built sqlite3."
 else
 sqlite3: sqlite3-setup ncurses readline
-	cd $(BUILD_WORK)/sqlite3 && ./configure -C \
-		$(DEFAULT_CONFIGURE_FLAGS) \
-		--enable-readline \
-		--disable-editline \
-		--enable-session \
-		--enable-json1 \
-		--enable-fts4 \
-		--enable-fts5 \
-		--with-readline-inc="-I$(BUILD_BASE)$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include/readline" \
-		ac_cv_search_tgetent=-lncursesw \
-		CPPFLAGS="$(CPPFLAGS) -DSQLITE_ENABLE_COLUMN_METADATA=1 -DSQLITE_MAX_VARIABLE_NUMBER=250000 -DSQLITE_ENABLE_RTREE=1 -DSQLITE_ENABLE_FTS3=1 -DSQLITE_ENABLE_FTS3_PARENTHESIS=1 -DSQLITE_ENABLE_JSON1=1"
+	cd $(BUILD_WORK)/sqlite3 && ./configure \
+		--build=$$($(BUILD_MISC)/config.guess) \
+		--host=$(GNU_HOST_TRIPLE) \
+		--prefix=$(MEMO_PREFIX)$(MEMO_SUB_PREFIX) \
+		--disable-amalgamation \
+		--all \
+		--dynlink-tools \
+		--with-readline-header="$(BUILD_BASE)$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include/readline/readline.h" \
+		--with-readline-ldflags="-lreadline -lncursesw" \
+		CPPFLAGS="$(CPPFLAGS) -DSQLITE_ENABLE_COLUMN_METADATA=1 -DSQLITE_MAX_VARIABLE_NUMBER=250000 -DSQLITE_ENABLE_RTREE=1 -DSQLITE_ENABLE_FTS3=1 -DSQLITE_ENABLE_FTS3_PARENTHESIS=1"
 	+$(MAKE) -C $(BUILD_WORK)/sqlite3 all sqldiff
 	+$(MAKE) -C $(BUILD_WORK)/sqlite3 install \
 		DESTDIR="$(BUILD_STAGE)/sqlite3"
 	$(CC) $(CFLAGS) -o $(BUILD_STAGE)/sqlite3/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/bin/lemon $(BUILD_WORK)/sqlite3/tool/lemon.c $(LDFLAGS)
-	cp -a $(BUILD_WORK)/sqlite3/.libs/sqldiff $(BUILD_STAGE)/sqlite3/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/bin
+	cp -a $(BUILD_WORK)/sqlite3/sqldiff $(BUILD_STAGE)/sqlite3/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/bin
 	mkdir -p $(BUILD_STAGE)/sqlite3/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/lemon
-	cp -a $(BUILD_WORK)/sqlite3/lempar.c $(BUILD_STAGE)/sqlite3/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/lemon
+	cp -a $(BUILD_WORK)/sqlite3/tool/lempar.c $(BUILD_STAGE)/sqlite3/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/lemon
 	$(call AFTER_BUILD,copy)
 endif
 sqlite3-package: sqlite3-stage
