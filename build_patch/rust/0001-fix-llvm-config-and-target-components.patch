@@ -1,0 +1,54 @@
+diff --git a/compiler/rustc_llvm/build.rs b/compiler/rustc_llvm/build.rs
+index 42be146830f..346c54891d8 100644
+--- a/compiler/rustc_llvm/build.rs
++++ b/compiler/rustc_llvm/build.rs
+@@ -11,23 +11,7 @@
+ const OPTIONAL_COMPONENTS: &[&str] = &[
+     "x86",
+     "arm",
+-    "aarch64",
+-    "amdgpu",
+-    "avr",
+-    "loongarch",
+-    "m68k",
+-    "csky",
+-    "mips",
+-    "powerpc",
+-    "systemz",
+-    "webassembly",
+-    "msp430",
+-    "sparc",
+-    "nvptx",
+-    "hexagon",
+-    "riscv",
+-    "xtensa",
+-    "bpf",
++    "aarch64"
+ ];
+ 
+ const REQUIRED_COMPONENTS: &[&str] =
+diff --git a/src/bootstrap/defaults/bootstrap.tools.toml b/src/bootstrap/defaults/bootstrap.tools.toml
+index 5abe636bd96..3b2761c0e24 100644
+--- a/src/bootstrap/defaults/bootstrap.tools.toml
++++ b/src/bootstrap/defaults/bootstrap.tools.toml
+@@ -20,4 +20,4 @@ tidy-extra-checks = "auto:js,auto:py,auto:cpp,auto:spellcheck"
+ [llvm]
+ # Will download LLVM from CI if available on your platform.
+ # If you intend to modify `src/llvm-project`, use `"if-unchanged"` or `false` instead.
+-download-ci-llvm = true
++download-ci-llvm = false
+diff --git a/src/bootstrap/src/core/build_steps/compile.rs b/src/bootstrap/src/core/build_steps/compile.rs
+index 0c45ebf2170..2a9bef75c01 100644
+--- a/src/bootstrap/src/core/build_steps/compile.rs
++++ b/src/bootstrap/src/core/build_steps/compile.rs
+@@ -1449,8 +1449,8 @@ fn rustc_llvm_env(builder: &Builder<'_>, cargo: &mut Cargo, target: TargetSelect
+         cargo.env("LLVM_OFFLOAD", "1");
+     }
+ 
+-    // This always has to be the host LLVM config, because it is executed by rustc_llvm
+-    cargo.env("LLVM_CONFIG", builder.host_llvm_config());
++    // Use the target's LLVM config so cross-compiling rustc_llvm queries target libraries
++    cargo.env("LLVM_CONFIG", llvm_output.llvm_config());
+ 
+     // Some LLVM linker flags (-L and -l) may be needed to link `rustc_llvm`. Its build script
+     // expects these to be passed via the `LLVM_LINKER_FLAGS` env variable, separated by
