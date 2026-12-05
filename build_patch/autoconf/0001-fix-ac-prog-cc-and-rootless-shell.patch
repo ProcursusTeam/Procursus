@@ -1,0 +1,139 @@
+diff -ruN a/configure.ac b/configure.ac
+--- a/configure.ac	2026-02-24 08:14:02.000000000 -0600
++++ b/configure.ac	2026-12-05 03:09:36.482272871 -0600
+@@ -17,7 +17,7 @@
+ # You should have received a copy of the GNU General Public License
+ # along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ 
+-AC_PREREQ([2.69])
++AC_PREREQ([2.71])
+ 
+ # Keep both of these on a single line, and do not use quadrigraphs
+ # or nested quotes in their values, since the bootstrap script needs
+@@ -25,11 +25,7 @@
+ m4_define([autoconf_PACKAGE_NAME], [GNU Autoconf])
+ m4_define([autoconf_PACKAGE_BUGREPORT], [bug-autoconf@gnu.org])
+ 
+-AC_INIT(
+-  m4_defn([autoconf_PACKAGE_NAME]),
+-  [m4_esyscmd([build-aux/git-version-gen .tarball-version])],
+-  m4_defn([autoconf_PACKAGE_BUGREPORT])
+-)
++AC_INIT([GNU Autoconf], [2.73], [bug-autoconf@gnu.org])
+ AC_CONFIG_SRCDIR([lib/autoconf/autoconf.m4])
+ 
+ AC_CONFIG_AUX_DIR([build-aux])
+diff -ruN a/lib/autoconf/c.m4 b/lib/autoconf/c.m4
+--- a/lib/autoconf/c.m4	2026-02-24 08:14:02.000000000 -0600
++++ b/lib/autoconf/c.m4	2026-12-05 03:09:36.482867543 -0600
+@@ -1779,28 +1779,28 @@
+ # as that'd be incompatible with how Automake redefines AC_PROG_CC.  See
+ # <https://lists.gnu.org/archive/html/autoconf/2012-10/msg00048.html>.
+ AU_DEFUN([AC_PROG_CC_C89],
+-  [AC_REQUIRE([AC_PROG_CC])],
++  [AC_PROG_CC],
+   [$0 is obsolete; use AC_PROG_CC]
+ )
+ 
+ # AC_PROG_CC_C99
+ # --------------
+ AU_DEFUN([AC_PROG_CC_C99],
+-  [AC_REQUIRE([AC_PROG_CC])],
++  [AC_PROG_CC],
+   [$0 is obsolete; use AC_PROG_CC]
+ )
+ 
+ # AC_PROG_CC_STDC
+ # ---------------
+ AU_DEFUN([AC_PROG_CC_STDC],
+-  [AC_REQUIRE([AC_PROG_CC])],
++  [AC_PROG_CC],
+   [$0 is obsolete; use AC_PROG_CC]
+ )
+ 
+ # AC_PROG_GCC_TRADITIONAL
+ # -----------------------
+ AU_DEFUN([AC_PROG_GCC_TRADITIONAL],
+-  [AC_REQUIRE([AC_PROG_CC])],
++  [AC_PROG_CC],
+   [$0 is obsolete; use AC_PROG_CC]
+ )
+ 
+diff -ruN a/lib/autoconf/erlang.m4 b/lib/autoconf/erlang.m4
+--- a/lib/autoconf/erlang.m4	2026-02-24 08:14:02.000000000 -0600
++++ b/lib/autoconf/erlang.m4	2026-12-05 03:09:36.483090904 -0600
+@@ -95,7 +95,7 @@
+ [ac_ext=erl
+ : ${ac_objext=o}
+ ac_compile='$ERLC $ERLCFLAGS -b beam conftest.$ac_ext >&AS_MESSAGE_LOG_FD && ln -sf conftest.beam conftest.$ac_objext'
+-ac_link='$ERLC $ERLCFLAGS -b beam conftest.$ac_ext >&AS_MESSAGE_LOG_FD && echo "[#]!/bin/sh" > conftest$ac_exeext && AS_ECHO(["\"$ERL\" -run conftest start -run init stop -noshell"]) >> conftest$ac_exeext && chmod +x conftest$ac_exeext'
++ac_link='$ERLC $ERLCFLAGS -b beam conftest.$ac_ext >&AS_MESSAGE_LOG_FD && echo "[#]!@MEMO_PREFIX@/bin/sh" > conftest$ac_exeext && AS_ECHO(["\"$ERL\" -run conftest start -run init stop -noshell"]) >> conftest$ac_exeext && chmod +x conftest$ac_exeext'
+ ])
+ 
+ 
+diff -ruN a/lib/autoconf/programs.m4 b/lib/autoconf/programs.m4
+--- a/lib/autoconf/programs.m4	2026-03-02 08:46:12.000000000 -0600
++++ b/lib/autoconf/programs.m4	2026-12-05 03:09:36.483428133 -0600
+@@ -944,7 +944,7 @@
+ ac_make=`AS_ECHO(["$[2]"]) | sed 's/+/p/g; s/[[^a-zA-Z0-9_]]/_/g'`
+ AC_CACHE_VAL(ac_cv_prog_make_${ac_make}_set,
+ [cat >conftest.make <<\_ACEOF
+-SHELL = /bin/sh
++SHELL = @MEMO_PREFIX@/bin/sh
+ all:
+ 	@printf '%s\n' '@@@%%%=$(MAKE)=@@@%%%'
+ _ACEOF
+diff -ruN a/lib/autoconf/specific.m4 b/lib/autoconf/specific.m4
+--- a/lib/autoconf/specific.m4	2026-03-18 13:31:54.000000000 -0500
++++ b/lib/autoconf/specific.m4	2026-12-05 03:09:36.483678118 -0600
+@@ -64,7 +64,7 @@
+ exit 69
+ ' >conftest
+ chmod u+x conftest
+-(SHELL=/bin/sh; export SHELL; ./conftest >/dev/null 2>&1)
++(SHELL=@MEMO_PREFIX@/bin/sh; export SHELL; ./conftest >/dev/null 2>&1)
+ if test $? -ne 69; then
+    ac_cv_sys_interpreter=yes
+ else
+diff -ruN a/lib/autotest/general.m4 b/lib/autotest/general.m4
+--- a/lib/autotest/general.m4	2026-02-24 08:14:02.000000000 -0600
++++ b/lib/autotest/general.m4	2026-12-05 03:09:36.484360409 -0600
+@@ -233,7 +233,7 @@
+ unlimited permission to copy, distribute and modify it.], [m4_echo])]
+ [AS_PREPARE
+ 
+-SHELL=${CONFIG_SHELL-/bin/sh}
++SHELL=${CONFIG_SHELL-@MEMO_PREFIX@/bin/sh}
+ 
+ # How were we run?
+ at_cli_args="$[@]"
+@@ -378,7 +378,7 @@
+ at_fn_create_debugging_script ()
+ {
+   {
+-    echo "#! /bin/sh" &&
++    echo "#! @MEMO_PREFIX@/bin/sh" &&
+     AS_ECHO(["cd '$at_dir'"]) &&
+     AS_ECHO(['case $[#] in']) &&
+     AS_ECHO(["  0) exec \${CONFIG_SHELL-$SHELL} \"$at_myself\" -v -d ]dnl
+diff -ruN a/lib/m4sugar/m4sh.m4 b/lib/m4sugar/m4sh.m4
+--- a/lib/m4sugar/m4sh.m4	2026-02-24 08:14:02.000000000 -0600
++++ b/lib/m4sugar/m4sh.m4	2026-12-05 03:09:36.485057616 -0600
+@@ -267,7 +267,7 @@
+   fi
+   AS_EXIT])])
+ fi
+-SHELL=${CONFIG_SHELL-/bin/sh}
++SHELL=${CONFIG_SHELL-@MEMO_PREFIX@/bin/sh}
+ export SHELL
+ # Unset more variables known to interfere with behavior of common tools.
+ CLICOLOR_FORCE= GREP_OPTIONS=
+@@ -2204,7 +2204,7 @@
+ # Bangshe and minimal initialization.
+ # Put only the basename of __file__ into HEADER-COMMENT, so that the
+ # path to the source directory is not embedded in the output file.
+-m4_divert_text([BINSH], [@%:@! /bin/sh])
++m4_divert_text([BINSH], [@%:@! @MEMO_PREFIX@/bin/sh])
+ m4_divert_text([HEADER-COMMENT],
+ 	       [@%:@ Generated from m4_bpatsubst(__file__,[^.*/\([^/]*\)$],[[\1]]) by m4_PACKAGE_STRING.])
+ m4_divert_text([M4SH-SANITIZE], [_AS_SHELL_SANITIZE])
