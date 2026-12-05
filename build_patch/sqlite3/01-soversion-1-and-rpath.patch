@@ -1,0 +1,66 @@
+diff -ruN sqlite-version-3.54.1.orig/autosetup/proj.tcl sqlite-version-3.54.1/autosetup/proj.tcl
+--- sqlite-version-3.54.1.orig/autosetup/proj.tcl	2026-10-16 09:45:20.000000000 -0500
++++ sqlite-version-3.54.1/autosetup/proj.tcl	2026-12-05 03:14:29.025069552 -0600
+@@ -1163,19 +1163,18 @@
+   # downstream tests may fail because the resulting rpath gets
+   # implicitly injected into them.
+   cc-with {-link 1} {
+-    if {[cc-check-flags "-rpath $lp"]} {
+-      define LDFLAGS_RPATH "-rpath $lp"
+-    } else {
+-      set wl [proj-cc-check-Wl-flag -rpath $lp]
+-      if {"" eq $wl} {
+-        set wl [proj-cc-check-Wl-flag -R$lp]
+-      }
+-      if {"" eq $wl} {
+-        # HP-UX: https://sqlite.org/forum/forumpost/d80ecdaddd
+-        set wl [proj-cc-check-Wl-flag +b $lp]
+-      }
+-      define LDFLAGS_RPATH $wl
++    set wl [proj-cc-check-Wl-flag -rpath $lp]
++    if {"" eq $wl && [cc-check-flags "-rpath $lp"]} {
++      set wl "-rpath $lp"
+     }
++    if {"" eq $wl} {
++      set wl [proj-cc-check-Wl-flag -R$lp]
++    }
++    if {"" eq $wl} {
++      # HP-UX: https://sqlite.org/forum/forumpost/d80ecdaddd
++      set wl [proj-cc-check-Wl-flag +b $lp]
++    }
++    define LDFLAGS_RPATH $wl
+   }
+   expr {"" ne [get-define LDFLAGS_RPATH]}
+ }
+diff -ruN sqlite-version-3.54.1.orig/autosetup/sqlite-config.tcl sqlite-version-3.54.1/autosetup/sqlite-config.tcl
+--- sqlite-version-3.54.1.orig/autosetup/sqlite-config.tcl	2026-10-16 09:45:20.000000000 -0500
++++ sqlite-version-3.54.1/autosetup/sqlite-config.tcl	2026-12-05 03:14:29.023589265 -0600
+@@ -1610,7 +1610,7 @@
+   if {[proj-looks-like-mac]} {
+     cc-with {-link 1} {
+       if {[cc-check-flags "-Wl,-install_name,/usr/local/lib/libsqlite3.dylib"]} {
+-        define LDFLAGS_MAC_INSTALL_NAME {-Wl,-install_name,"$(install-dir.lib)/$(libsqlite3.DLL)"}
++        define LDFLAGS_MAC_INSTALL_NAME {-Wl,-install_name,"$(install-dir.lib)/$(libsqlite3.DLL.basename).1$(T.dll)"}
+         set rc 1
+       }
+     }
+diff -ruN sqlite-version-3.54.1.orig/main.mk sqlite-version-3.54.1/main.mk
+--- sqlite-version-3.54.1.orig/main.mk	2026-10-16 09:45:20.000000000 -0500
++++ sqlite-version-3.54.1/main.mk	2026-12-05 03:14:29.026303269 -0600
+@@ -1601,12 +1601,10 @@
+ 	$(INSTALL) $(libsqlite3.DLL) "$(install-dir.lib)"
+ 	@echo "Setting up $(libsqlite3.DLL) version symlinks..."; \
+ 	cd "$(install-dir.lib)" || exit $$?; \
+-	rm -f libsqlite3.0$(T.dll) libsqlite3.$(PACKAGE_VERSION)$(T.dll) || exit $$?; \
+-	dllname=libsqlite3.$(PACKAGE_VERSION)$(T.dll); \
+-	mv $(libsqlite3.DLL) $$dllname || exit $$?; \
+-	ln -s $$dllname $(libsqlite3.DLL) || exit $$?; \
+-	ln -s $$dllname libsqlite3.0$(T.dll) || exit $$?; \
+-	ls -la $$dllname $(libsqlite3.DLL) libsqlite3.0$(T.dll)
++	rm -f libsqlite3.0$(T.dll) libsqlite3.1$(T.dll) libsqlite3.$(PACKAGE_VERSION)$(T.dll) || exit $$?; \
++	mv $(libsqlite3.DLL) libsqlite3.1$(T.dll) || exit $$?; \
++	ln -s libsqlite3.1$(T.dll) $(libsqlite3.DLL) || exit $$?; \
++	ls -la libsqlite3.1$(T.dll) $(libsqlite3.DLL)
+ 
+ install-dll-1: install-dll-$(libsqlite3.DLL.install-rules)
+ install-dll-0 install-dll-:
