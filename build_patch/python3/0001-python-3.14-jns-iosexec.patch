@@ -1,6 +1,55 @@
---- a/Lib/subprocess.py
-+++ b/Lib/subprocess.py
-@@ -1847,7 +1847,7 @@ class Popen:
+diff -ruN a/Lib/_osx_support.py b/Lib/_osx_support.py
+--- a/Lib/_osx_support.py	2026-08-05 05:29:49.000000000 -0500
++++ b/Lib/_osx_support.py	2026-12-05 03:21:31.592905729 -0600
+@@ -561,6 +561,9 @@
+                 raise ValueError(
+                    "Don't know machine value for archs=%r" % (archs,))
+ 
++        elif machine.startswith(('iPad', 'iPhone', 'iPod', 'AppleTV', 'Watch')):
++            machine = 'arm64'
++
+         elif machine == 'i386':
+             # On OSX the machine type returned by uname is always the
+             # 32-bit variant, even if the executable architecture is
+diff -ruN a/Lib/ctypes/macholib/dyld.py b/Lib/ctypes/macholib/dyld.py
+--- a/Lib/ctypes/macholib/dyld.py	2026-08-05 05:29:49.000000000 -0500
++++ b/Lib/ctypes/macholib/dyld.py	2026-12-05 03:21:31.594072784 -0600
+@@ -31,6 +31,7 @@
+     "/usr/local/lib",
+     "/lib",
+     "/usr/lib",
++    "@MEMO_PREFIX@@MEMO_SUB_PREFIX@/lib",
+ ]
+ 
+ def dyld_env(env, var):
+diff -ruN a/Lib/platform.py b/Lib/platform.py
+--- a/Lib/platform.py	2026-08-05 05:29:49.000000000 -0500
++++ b/Lib/platform.py	2026-12-05 03:21:31.595407954 -0600
+@@ -489,7 +489,9 @@
+     release = pl['ProductVersion']
+     versioninfo = ('', '', '')
+     machine = os.uname().machine
+-    if machine in ('ppc', 'Power Macintosh'):
++    if machine.startswith(('iPad', 'iPhone', 'iPod', 'AppleTV', 'Watch')):
++        machine = 'arm64'
++    elif machine in ('ppc', 'Power Macintosh'):
+         # Canonical name
+         machine = 'PowerPC'
+ 
+@@ -1073,6 +1075,9 @@
+     if sys.platform == 'ios':
+         system, release, _, _ = ios_ver()
+ 
++    if machine.startswith(('iPad', 'iPhone', 'iPod', 'AppleTV', 'Watch')):
++        machine = 'arm64'
++
+     vals = system, node, release, version, machine
+     # Replace 'unknown' values with the more portable ''
+     _uname_cache = uname_result(*map(_unknown_as_blank, vals))
+diff -ruN a/Lib/subprocess.py b/Lib/subprocess.py
+--- a/Lib/subprocess.py	2026-08-05 05:29:49.000000000 -0500
++++ b/Lib/subprocess.py	2026-12-05 03:21:31.596764873 -0600
+@@ -1847,7 +1847,7 @@
              if shell:
                  # On Android the default shell is at '/system/bin/sh'.
                  unix_shell = ('/system/bin/sh' if
@@ -9,29 +58,35 @@
                  args = [unix_shell, "-c"] + args
                  if executable:
                      args[0] = executable
---- a/Modules/_posixsubprocess.c
-+++ b/Modules/_posixsubprocess.c
-@@ -1,3 +1,5 @@
-+//JNS
+diff -ruN a/Lib/sysconfig/__init__.py b/Lib/sysconfig/__init__.py
+--- a/Lib/sysconfig/__init__.py	2026-08-05 05:29:49.000000000 -0500
++++ b/Lib/sysconfig/__init__.py	2026-12-05 03:21:31.597781104 -0600
+@@ -748,6 +748,8 @@
+                                                 get_config_vars(),
+                                                 osname, release, machine)
+ 
++    if machine.startswith(('iPad', 'iPhone', 'iPod', 'AppleTV', 'Watch')):
++        machine = 'arm64'
+     return '-'.join(map(str, filter(None, (osname, release, machine))))
+ 
+ 
+diff -ruN a/Modules/_posixsubprocess.c b/Modules/_posixsubprocess.c
+--- a/Modules/_posixsubprocess.c	2026-08-05 05:29:49.000000000 -0500
++++ b/Modules/_posixsubprocess.c	2026-12-05 03:21:31.598763878 -0600
+@@ -1,3 +1,6 @@
++#ifdef __APPLE__
 +#include <libiosexec.h>
++#endif
  /* Authors: Gregory P. Smith & Jeffrey Yasskin */
  #ifndef Py_BUILD_CORE_BUILTIN
  #  define Py_BUILD_CORE_MODULE 1
---- a/Modules/posixmodule.c
-+++ b/Modules/posixmodule.c
-@@ -1,3 +1,5 @@
-+//JNS
+diff -ruN a/Modules/posixmodule.c b/Modules/posixmodule.c
+--- a/Modules/posixmodule.c	2026-08-05 05:29:49.000000000 -0500
++++ b/Modules/posixmodule.c	2026-12-05 03:21:31.600320409 -0600
+@@ -1,3 +1,6 @@
++#ifdef __APPLE__
 +#include <libiosexec.h>
++#endif
  /* POSIX module implementation */
  
  /* This file is also used for Windows NT/MS-Win.  In that case the
---- a/Lib/ctypes/macholib/dyld.py
-+++ b/Lib/ctypes/macholib/dyld.py
-@@ -31,6 +31,7 @@ DEFAULT_LIBRARY_FALLBACK = [
-     "/usr/local/lib",
-     "/lib",
-     "/usr/lib",
-+    "@MEMO_PREFIX@@MEMO_SUB_PREFIX@/lib",
- ]
- 
- def dyld_env(env, var):
