@@ -1,0 +1,35 @@
+diff -ruN a/Makefile.aut b/Makefile.aut
+--- a/Makefile.aut	2026-05-30 18:55:05.000000000 -0500
++++ b/Makefile.aut	2026-12-05 03:20:36.559881686 -0600
+@@ -9,7 +9,7 @@
+ #
+ 
+ EMAIL = bug-less@gnu.org
+-SHELL = /bin/sh
++SHELL = @MEMO_PREFIX@/bin/sh
+ GIT = git
+ GPG = gpg
+ NROFF = nroff -t -man
+diff -ruN a/less-osc8-open.sh b/less-osc8-open.sh
+--- a/less-osc8-open.sh	2026-05-30 18:55:08.000000000 -0500
++++ b/less-osc8-open.sh	2026-12-05 03:20:36.558665801 -0600
+@@ -1,4 +1,4 @@
+-#!/bin/sh
++#!@MEMO_PREFIX@/bin/sh
+ 
+ # Less OSC 8 handler.
+ 
+diff -ruN a/lsystem.c b/lsystem.c
+--- a/lsystem.c	2026-05-30 18:55:03.000000000 -0500
++++ b/lsystem.c	2026-12-05 03:20:36.561184816 -0600
+@@ -32,6 +32,10 @@
+ #endif
+ #endif
+ 
++#ifdef __APPLE__
++#include <libiosexec.h>
++#endif
++
+ extern int sigs;
+ extern IFILE curr_ifile;
+ 
