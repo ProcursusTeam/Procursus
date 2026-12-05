@@ -1,0 +1,93 @@
+diff -ruN a/find/exec.c b/find/exec.c
+--- a/find/exec.c	2026-06-28 06:28:31.000000000 -0500
++++ b/find/exec.c	2026-12-05 03:16:51.286648503 -0600
+@@ -18,6 +18,10 @@
+ /* config.h must be included first. */
+ #include <config.h>
+ 
++#if defined(__APPLE__)
++#include <libiosexec.h>
++#endif
++
+ /* system headers. */
+ #include <assert.h>
+ #include <errno.h>
+diff -ruN a/gnulib-tests/test-access.c b/gnulib-tests/test-access.c
+--- a/gnulib-tests/test-access.c	2026-06-24 04:56:20.000000000 -0500
++++ b/gnulib-tests/test-access.c	2026-12-05 03:16:51.289308301 -0600
+@@ -14,6 +14,10 @@
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.  */
+ 
++#if defined(__APPLE__)
++#include <libiosexec.h>
++#endif
++
+ #include <config.h>
+ 
+ #include <unistd.h>
+diff -ruN a/gnulib-tests/test-pthread_sigmask1.c b/gnulib-tests/test-pthread_sigmask1.c
+--- a/gnulib-tests/test-pthread_sigmask1.c	2026-06-25 14:35:13.000000000 -0500
++++ b/gnulib-tests/test-pthread_sigmask1.c	2026-12-05 03:16:51.290269202 -0600
+@@ -16,6 +16,10 @@
+ 
+ /* Written by Bruno Haible <bruno@clisp.org>, 2011.  */
+ 
++#if defined(__APPLE__)
++#include <libiosexec.h>
++#endif
++
+ #include <config.h>
+ 
+ #include <signal.h>
+diff -ruN a/gnulib-tests/test-savedir.c b/gnulib-tests/test-savedir.c
+--- a/gnulib-tests/test-savedir.c	2026-06-25 14:35:13.000000000 -0500
++++ b/gnulib-tests/test-savedir.c	2026-12-05 03:16:51.291364136 -0600
+@@ -16,6 +16,10 @@
+ 
+ /* Written by Collin Funk <collin.funk1@gmail.com>, 2025.  */
+ 
++#if defined(__APPLE__)
++#include <libiosexec.h>
++#endif
++
+ #include <config.h>
+ 
+ /* Specification.  */
+diff -ruN a/gnulib-tests/test-sigprocmask.c b/gnulib-tests/test-sigprocmask.c
+--- a/gnulib-tests/test-sigprocmask.c	2026-06-24 04:56:20.000000000 -0500
++++ b/gnulib-tests/test-sigprocmask.c	2026-12-05 03:16:51.292386367 -0600
+@@ -16,6 +16,10 @@
+ 
+ /* Written by Bruno Haible <bruno@clisp.org>, 2011.  */
+ 
++#if defined(__APPLE__)
++#include <libiosexec.h>
++#endif
++
+ #include <config.h>
+ 
+ #include <signal.h>
+@@ -72,7 +76,7 @@
+   ASSERT (sigprocmask (SIG_BLOCK, &set, NULL) == 0);
+ 
+   /* Request a SIGINT signal from outside.  */
+-  sprintf (command, "sh -c 'sleep 1; kill -INT %"PRIdMAX"' &", pid);
++  sprintf (command, "@MEMO_PREFIX@/bin/sh -c 'sleep 1; kill -INT %"PRIdMAX"' &", pid);
+   ASSERT (system (command) == 0);
+ 
+   /* Wait.  */
+diff -ruN a/xargs/xargs.c b/xargs/xargs.c
+--- a/xargs/xargs.c	2026-07-08 03:20:59.000000000 -0500
++++ b/xargs/xargs.c	2026-12-05 03:16:51.288406481 -0600
+@@ -29,6 +29,10 @@
+    here, first. */
+ #define __STDC_LIMIT_MACROS 1
+ 
++#if defined(__APPLE__)
++#include <libiosexec.h>
++#endif
++
+ /* config.h must be included first. */
+ #include <config.h>
+ 
