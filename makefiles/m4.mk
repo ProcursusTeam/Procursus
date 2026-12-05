@@ -19,6 +19,7 @@ else
 m4: m4-setup
 	cd $(BUILD_WORK)/m4 && ./configure -C \
 		$(DEFAULT_CONFIGURE_FLAGS) \
+		--with-syscmd-shell=$(MEMO_PREFIX)/bin/sh \
 		gl_cv_func_posix_spawn_secure_exec=yes \
 		gl_cv_func_posix_spawn_works=yes \
 		gl_cv_func_posix_spawnp_secure_exec=yes
