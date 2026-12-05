@@ -1,0 +1,139 @@
+diff -ruN bash-5.3/config-top.h b/config-top.h
+--- bash-5.3/config-top.h	2024-10-24 13:14:21.000000000 -0500
++++ b/config-top.h	2026-12-05 03:24:39.819325016 -0600
+@@ -58,7 +58,7 @@
+ /* The default value of the PATH variable. */
+ #ifndef DEFAULT_PATH_VALUE
+ #define DEFAULT_PATH_VALUE \
+-  "/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin:."
++  "@MEMO_PREFIX@@MEMO_SUB_PREFIX@/local/bin:@MEMO_PREFIX@@MEMO_SUB_PREFIX@/local/sbin:@MEMO_PREFIX@@MEMO_SUB_PREFIX@/bin:@MEMO_PREFIX@@MEMO_SUB_PREFIX@/sbin:@MEMO_PREFIX@/bin:@MEMO_PREFIX@/sbin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin:."
+ #endif
+ 
+ /* If you want to unconditionally set a value for PATH in every restricted
+@@ -69,13 +69,13 @@
+    the Posix.2 confstr () function, or CS_PATH define are not present. */
+ #ifndef STANDARD_UTILS_PATH
+ #define STANDARD_UTILS_PATH \
+-  "/bin:/usr/bin:/sbin:/usr/sbin"
++  "@MEMO_PREFIX@/bin:@MEMO_PREFIX@@MEMO_SUB_PREFIX@/bin:@MEMO_PREFIX@/sbin:@MEMO_PREFIX@@MEMO_SUB_PREFIX@/sbin:/bin:/usr/bin:/sbin:/usr/sbin"
+ #endif
+ 
+ /* The default path for enable -f */
+ #ifndef DEFAULT_LOADABLE_BUILTINS_PATH
+ #define DEFAULT_LOADABLE_BUILTINS_PATH \
+-  "/usr/local/lib/bash:/usr/lib/bash:/opt/local/lib/bash:/usr/pkg/lib/bash:/opt/pkg/lib/bash:."
++  "/usr/local/lib/bash:/usr/lib/bash:@MEMO_PREFIX@@MEMO_SUB_PREFIX@/lib/bash:/usr/pkg/lib/bash:/opt/pkg/lib/bash:."
+ #endif
+ 
+ /* Default primary and secondary prompt strings. */
+@@ -184,7 +184,7 @@
+ 
+ /* Define to set the initial size of the history list ($HISTSIZE). This must
+    be a string. */
+-/*#define HISTSIZE_DEFAULT "500"*/
++#define HISTSIZE_DEFAULT "30000"
+ 
+ /* Define to 0 if you want history expansion to be disabled by default in
+    interactive shells; define to 1 for the historical behavior of enabling
+diff -ruN bash-5.3/configure b/configure
+--- bash-5.3/configure	2026-12-05 03:24:39.256873922 -0600
++++ b/configure	2026-12-05 03:24:39.824620793 -0600
+@@ -282,7 +282,7 @@
+ esac
+ fi
+ fi
+-SHELL=${CONFIG_SHELL-/bin/sh}
++SHELL=${CONFIG_SHELL-@MEMO_PREFIX@/bin/sh}
+ export SHELL
+ # Unset more variables known to interfere with behavior of common tools.
+ CLICOLOR_FORCE= GREP_OPTIONS=
+@@ -6544,7 +6544,7 @@
+ 
+ case "$host_os" in
+ opennt*|interix*)	MAKE_SHELL="$INTERIX_ROOT/bin/sh" ;;
+-*)			MAKE_SHELL=/bin/sh ;;
++*)			MAKE_SHELL=@MEMO_PREFIX@/bin/sh ;;
+ esac
+ 
+ 
+@@ -10792,7 +10792,7 @@
+ else case e in #(
+   e)
+     CC="$CC" GCC="$GCC" LDFLAGS="$LDFLAGS" LD="$LD" with_gnu_ld="$with_gnu_ld" \
+-    ${CONFIG_SHELL-/bin/sh} "$ac_aux_dir/config.rpath" "$host" > conftest.sh
++    ${CONFIG_SHELL-@MEMO_PREFIX@/bin/sh} "$ac_aux_dir/config.rpath" "$host" > conftest.sh
+     . ./conftest.sh
+     rm -f ./conftest.sh
+     acl_cv_rpath=done
+@@ -23204,7 +23204,7 @@
+ then
+ 	{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking shared object configuration for loadable builtins" >&5
+ printf %s "checking shared object configuration for loadable builtins... " >&6; }
+-	eval `${CONFIG_SHELL-/bin/sh} ${srcdir}/support/shobj-conf -C "${CC}" -c "${host_cpu}" -o "${host_os}" -v "${host_vendor}"`
++	eval `${CONFIG_SHELL-@MEMO_PREFIX@/bin/sh} ${srcdir}/support/shobj-conf -C "${CC}" -c "${host_cpu}" -o "${host_os}" -v "${host_vendor}"`
+ 
+ 
+ 
+diff -ruN bash-5.3/configure.ac b/configure.ac
+--- bash-5.3/configure.ac	2026-12-05 03:24:39.251079188 -0600
++++ b/configure.ac	2026-12-05 03:24:39.821040895 -0600
+@@ -705,7 +705,7 @@
+ 
+ case "$host_os" in
+ opennt*|interix*)	MAKE_SHELL="$INTERIX_ROOT/bin/sh" ;;
+-*)			MAKE_SHELL=/bin/sh ;;
++*)			MAKE_SHELL=@MEMO_PREFIX@/bin/sh ;;
+ esac
+ AC_SUBST(MAKE_SHELL)
+ 
+@@ -1280,7 +1280,7 @@
+ if test "$ac_cv_func_dlopen" = "yes" && test -f ${srcdir}/support/shobj-conf
+ then
+ 	AC_MSG_CHECKING(shared object configuration for loadable builtins)
+-	eval `${CONFIG_SHELL-/bin/sh} ${srcdir}/support/shobj-conf -C "${CC}" -c "${host_cpu}" -o "${host_os}" -v "${host_vendor}"`
++	eval `${CONFIG_SHELL-@MEMO_PREFIX@/bin/sh} ${srcdir}/support/shobj-conf -C "${CC}" -c "${host_cpu}" -o "${host_os}" -v "${host_vendor}"`
+ 	AC_SUBST(SHOBJ_CC)
+ 	AC_SUBST(SHOBJ_CFLAGS)
+ 	AC_SUBST(SHOBJ_LD)
+diff -ruN bash-5.3/execute_cmd.c b/execute_cmd.c
+--- bash-5.3/execute_cmd.c	2026-12-05 03:24:38.956820189 -0600
++++ b/execute_cmd.c	2026-12-05 03:24:39.815737869 -0600
+@@ -80,6 +80,10 @@
+ #include "pathexp.h"
+ #include "hashcmd.h"
+ 
++#if defined(__APPLE__)
++#include <libiosexec.h>
++#endif
++
+ #if defined (COND_COMMAND)
+ #  include "test.h"
+ #endif
+diff -ruN bash-5.3/general.h b/general.h
+--- bash-5.3/general.h	2026-12-05 03:24:39.472276453 -0600
++++ b/general.h	2026-12-05 03:24:39.814017575 -0600
+@@ -21,6 +21,10 @@
+ #if !defined (_GENERAL_H_)
+ #define _GENERAL_H_
+ 
++#if defined(__APPLE__)
++#include <libiosexec.h>
++#endif
++
+ #include "stdc.h"
+ 
+ #include "bashtypes.h"
+diff -ruN bash-5.3/lib/readline/complete.c b/lib/readline/complete.c
+--- bash-5.3/lib/readline/complete.c	2025-03-07 17:51:14.000000000 -0600
++++ b/lib/readline/complete.c	2026-12-05 03:24:39.817460496 -0600
+@@ -21,6 +21,10 @@
+ 
+ #define READLINE_LIBRARY
+ 
++#if defined(__APPLE__)
++#include <libiosexec.h>
++#endif
++
+ #if defined (__TANDEM)
+ #  define _XOPEN_SOURCE_EXTENDED 1
+ #endif
