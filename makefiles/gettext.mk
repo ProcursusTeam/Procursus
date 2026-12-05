@@ -22,7 +22,8 @@ gettext: gettext-setup ncurses libunistring
 		$(DEFAULT_CONFIGURE_FLAGS) \
 		--disable-java \
 		--disable-csharp \
-		--without-libintl-prefix
+		--without-libintl-prefix \
+		--with-libncurses-prefix=$(BUILD_BASE)$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)
 	+$(MAKE) -C $(BUILD_WORK)/gettext \
 		LIBTERMINFO=-lncursesw \
 		LTLIBTERMINFO=-lncursesw
