@@ -1,5 +1,6 @@
---- a/defines.h
-+++ b/defines.h
+diff -ruN a/defines.h b/defines.h
+--- a/defines.h	2026-11-04 17:57:26.000000000 -0600
++++ b/defines.h	2026-12-05 03:19:52.024185610 -0600
 @@ -436,7 +436,7 @@
  /* Paths */
  
@@ -18,8 +19,31 @@
  #endif
  
  #ifndef SUPERUSER_PATH
---- a/pathnames.h
-+++ b/pathnames.h
+diff -ruN a/loginrec.c b/loginrec.c
+--- a/loginrec.c	2026-11-04 17:57:26.000000000 -0600
++++ b/loginrec.c	2026-12-05 03:19:52.027983924 -0600
+@@ -1519,6 +1519,18 @@
+ 
+ #ifdef USE_LASTLOG
+ 
++#if defined(__APPLE__)
++# include <TargetConditionals.h>
++# if TARGET_OS_IPHONE && (!defined(LASTLOG_WRITE_PUTUTXLINE) || !defined(HAVE_GETLASTLOGXBYNAME))
++#  include <stdint.h>
++struct lastlog {
++	int32_t ll_time;
++	char ll_line[32];
++	char ll_host[256];
++};
++# endif
++#endif
++
+ #if !defined(LASTLOG_WRITE_PUTUTXLINE) || !defined(HAVE_GETLASTLOGXBYNAME)
+ /* open the file (using filemode) and seek to the login entry */
+ static int
+diff -ruN a/pathnames.h b/pathnames.h
+--- a/pathnames.h	2026-11-04 17:57:26.000000000 -0600
++++ b/pathnames.h	2026-12-05 03:19:52.025383038 -0600
 @@ -12,7 +12,7 @@
   * called by a name other than "ssh" or "Secure Shell".
   */
@@ -91,8 +115,9 @@
 -#define ASKPASS_PROGRAM         "/usr/lib/ssh/ssh-askpass"
 +#define ASKPASS_PROGRAM         "@MEMO_PREFIX@@MEMO_SUB_PREFIX@/lib/ssh/ssh-askpass"
  #endif /* ASKPASS_PROGRAM */
---- a/session.c
-+++ b/session.c
+diff -ruN a/session.c b/session.c
+--- a/session.c	2026-11-04 17:57:26.000000000 -0600
++++ b/session.c	2026-12-05 03:19:52.026645587 -0600
 @@ -751,10 +751,10 @@
  
  	if (options.print_motd) {
