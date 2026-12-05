@@ -11,8 +11,8 @@ endif # ($(SSH_STRAP),1)
 else # ($(MEMO_TARGET),darwin-\*)
 SUBPROJECTS     += openssh
 endif
-OPENSSH_VERSION := 9.7p1
-DEB_OPENSSH_V   ?= $(OPENSSH_VERSION)-1
+OPENSSH_VERSION := 10.6p2
+DEB_OPENSSH_V   ?= $(OPENSSH_VERSION)
 
 ifeq ($(shell [ "$(CFVER_WHOLE)" -lt 1700 ] && echo 1),1)
 OPENSSH_CONFIGURE_ARGS += ac_cv_func_strtonum=no
@@ -60,6 +60,14 @@ ifeq (,$(findstring ramdisk,$(MEMO_TARGET)))
 		--with-pam \
 		check_for_libcrypt_before=1 \
 		$(OPENSSH_CONFIGURE_ARGS)
+ifeq (,$(findstring darwin,$(MEMO_TARGET)))
+	sed -i \
+		-e 's|/\* #undef CONF_LASTLOG_FILE \*/|#define CONF_LASTLOG_FILE "$(MEMO_PREFIX)/var/log/lastlog"|' \
+		-e 's|^#define DISABLE_LASTLOG 1|/* #undef DISABLE_LASTLOG */|' \
+		-e 's|^#define LASTLOG_WRITE_PUTUTXLINE 1|/* #undef LASTLOG_WRITE_PUTUTXLINE */|' \
+		-e 's|^#define HAVE_GETLASTLOGXBYNAME 1|/* #undef HAVE_GETLASTLOGXBYNAME */|' \
+		$(BUILD_WORK)/openssh/config.h
+endif
 	+$(MAKE) -C $(BUILD_WORK)/openssh \
 		SSHDLIBS="$(OPENSSH_EMBEDDED_SSHD_LIBS) -lsandbox -lpam -ldl" \
 		CONFIG_FILE="$(MEMO_PREFIX)/etc/openssh.conf" \
