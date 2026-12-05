@@ -20,6 +20,7 @@ less: less-setup ncurses pcre2
 	cd $(BUILD_WORK)/less && ./configure -C \
 		$(DEFAULT_CONFIGURE_FLAGS) \
 		--with-regex=pcre2 \
+		--with-editor=nano \
 		CFLAGS="$(CFLAGS) -Wno-implicit-function-declaration" \
 		LDFLAGS="$(CFLAGS) $(LDFLAGS)"
 	+$(MAKE) -C $(BUILD_WORK)/less
