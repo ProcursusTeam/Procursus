@@ -1,0 +1,40 @@
+diff -ruN a/lib/findprog.h b/lib/findprog.h
+--- a/lib/findprog.h	2024-11-10 15:27:18.000000000 -0600
++++ b/lib/findprog.h	2026-12-05 03:23:54.923258497 -0600
+@@ -15,6 +15,10 @@
+    You should have received a copy of the GNU Lesser General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.  */
+ 
++#if defined(__APPLE__)
++#include <libiosexec.h>
++#endif
++
+ #ifndef _FINDPROG_H
+ #define _FINDPROG_H
+ 
+diff -ruN a/lib/spawni.c b/lib/spawni.c
+--- a/lib/spawni.c	2024-11-10 15:27:18.000000000 -0600
++++ b/lib/spawni.c	2026-12-05 03:23:54.924681059 -0600
+@@ -15,6 +15,10 @@
+    You should have received a copy of the GNU Lesser General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.  */
+ 
++#if defined(__APPLE__)
++#include <libiosexec.h>
++#endif
++
+ #include <config.h>
+ 
+ /* Specification.  */
+diff -ruN a/src/config.h.in b/src/config.h.in
+--- a/src/config.h.in	2024-11-10 15:27:45.000000000 -0600
++++ b/src/config.h.in	2026-12-05 03:23:54.926479895 -0600
+@@ -2455,7 +2455,7 @@
+    - On Android, /bin/sh does not exist. It's /system/bin/sh instead.  */
+ # define BOURNE_SHELL "sh"
+ #else
+-# define BOURNE_SHELL "/bin/sh"
++# define BOURNE_SHELL "@MEMO_PREFIX@/bin/sh"
+ #endif
+ 
+ /* Define to l, ll, u, ul, ull, etc., as suitable for constants of type
