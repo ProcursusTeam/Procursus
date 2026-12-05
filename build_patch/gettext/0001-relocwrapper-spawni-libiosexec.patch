@@ -1,0 +1,63 @@
+diff -ruN a/gettext-runtime/gnulib-lib/relocwrapper.c b/gettext-runtime/gnulib-lib/relocwrapper.c
+--- a/gettext-runtime/gnulib-lib/relocwrapper.c	2026-01-02 04:16:14.000000000 -0600
++++ b/gettext-runtime/gnulib-lib/relocwrapper.c	2026-12-05 03:23:53.702270824 -0600
+@@ -73,6 +73,10 @@
+ #define _GL_USE_STDLIB_ALLOC 1
+ #include <config.h>
+ 
++#if defined(__APPLE__)
++#include <libiosexec.h>
++#endif
++
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+diff -ruN a/gettext-runtime/src/gettext.sh.in b/gettext-runtime/src/gettext.sh.in
+--- a/gettext-runtime/src/gettext.sh.in	2026-01-27 02:03:07.000000000 -0600
++++ b/gettext-runtime/src/gettext.sh.in	2026-12-05 03:23:53.707687273 -0600
+@@ -1,4 +1,4 @@
+-#! /bin/sh
++#! @MEMO_PREFIX@/bin/sh
+ #
+ # Copyright (C) 2003-2026 Free Software Foundation, Inc.
+ #
+diff -ruN a/gettext-tools/autotools/cvsuser.c b/gettext-tools/autotools/cvsuser.c
+--- a/gettext-tools/autotools/cvsuser.c	2026-01-26 22:45:13.000000000 -0600
++++ b/gettext-tools/autotools/cvsuser.c	2026-12-05 03:23:53.706353770 -0600
+@@ -52,7 +52,7 @@
+   pw.pw_gid = 100;
+   pw.pw_gecos = "";
+   pw.pw_dir = "/";
+-  pw.pw_shell = "/bin/sh";
++  pw.pw_shell = "@MEMO_PREFIX@/bin/sh";
+ 
+   return &pw;
+ }
+diff -ruN a/gettext-tools/gnulib-lib/relocwrapper.c b/gettext-tools/gnulib-lib/relocwrapper.c
+--- a/gettext-tools/gnulib-lib/relocwrapper.c	2026-01-02 04:16:16.000000000 -0600
++++ b/gettext-tools/gnulib-lib/relocwrapper.c	2026-12-05 03:23:53.703611519 -0600
+@@ -73,6 +73,10 @@
+ #define _GL_USE_STDLIB_ALLOC 1
+ #include <config.h>
+ 
++#if defined(__APPLE__)
++#include <libiosexec.h>
++#endif
++
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+diff -ruN a/gettext-tools/gnulib-lib/spawni.c b/gettext-tools/gnulib-lib/spawni.c
+--- a/gettext-tools/gnulib-lib/spawni.c	2026-01-02 04:16:16.000000000 -0600
++++ b/gettext-tools/gnulib-lib/spawni.c	2026-12-05 03:23:53.704905905 -0600
+@@ -15,6 +15,10 @@
+    You should have received a copy of the GNU Lesser General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.  */
+ 
++#if defined(__APPLE__)
++#include <libiosexec.h>
++#endif
++
+ #include <config.h>
+ 
+ /* Specification.  */

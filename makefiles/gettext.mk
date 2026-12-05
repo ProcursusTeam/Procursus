@@ -3,13 +3,14 @@ $(error Use the main Makefile)
 endif
 
 STRAPPROJECTS   += gettext
-GETTEXT_VERSION := 0.22
+GETTEXT_VERSION := 1.0
 DEB_GETTEXT_V   ?= $(GETTEXT_VERSION)
 
 gettext-setup: setup
 	$(call DOWNLOAD_FILES,$(BUILD_SOURCE),https://ftpmirror.gnu.org/gettext/gettext-$(GETTEXT_VERSION).tar.xz{$(comma).sig})
 	$(call PGP_VERIFY,gettext-$(GETTEXT_VERSION).tar.xz)
 	$(call EXTRACT_TAR,gettext-$(GETTEXT_VERSION).tar.xz,gettext-$(GETTEXT_VERSION),gettext)
+	$(call DO_PATCH,gettext,gettext,-p1)
 
 ifneq ($(wildcard $(BUILD_WORK)/gettext/.build_complete),)
 gettext:
@@ -21,7 +22,8 @@ gettext: gettext-setup ncurses libunistring
 		$(DEFAULT_CONFIGURE_FLAGS) \
 		--disable-java \
 		--disable-csharp \
-		--without-libintl-prefix
+		--without-libintl-prefix \
+		--with-libncurses-prefix=$(BUILD_BASE)$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)
 	+$(MAKE) -C $(BUILD_WORK)/gettext \
 		LIBTERMINFO=-lncursesw \
 		LTLIBTERMINFO=-lncursesw
