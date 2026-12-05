@@ -1,0 +1,159 @@
+diff -ruN a/Modules/Internal/CPack/CPack.RuntimeScript.in b/Modules/Internal/CPack/CPack.RuntimeScript.in
+--- a/Modules/Internal/CPack/CPack.RuntimeScript.in	2026-10-02 10:29:10.000000000 -0500
++++ b/Modules/Internal/CPack/CPack.RuntimeScript.in	2026-12-05 03:16:03.265728391 -0600
+@@ -1,4 +1,4 @@
+-#!/bin/sh
++#!@MEMO_PREFIX@/bin/sh
+ #
+ # Modified from: Aaron Voisine <aaron@voisine.org>
+ 
+@@ -53,7 +53,7 @@
+ 
+ mkdir -p $TMP
+ cat << __END_OF_GETDISPLAY_SCRIPT__ > "$TMP/getdisplay.sh"
+-#!/bin/sh
++#!@MEMO_PREFIX@/bin/sh
+ mkdir -p "$TMP"
+ 
+ if [ "\$DISPLAY"x = "x" ]; then
+diff -ruN a/Source/CPack/cmCPackDebGenerator.cxx b/Source/CPack/cmCPackDebGenerator.cxx
+--- a/Source/CPack/cmCPackDebGenerator.cxx	2026-10-02 10:29:10.000000000 -0500
++++ b/Source/CPack/cmCPackDebGenerator.cxx	2026-12-05 03:16:03.267078269 -0600
+@@ -861,7 +861,7 @@
+   if (this->IsOn("GEN_CPACK_DEBIAN_GENERATE_POSTINST")) {
+     cmGeneratedFileStream out;
+     out.Open(postinst, false, true);
+-    out << "#!/bin/sh\n\n"
++    out << "#!@MEMO_PREFIX@/bin/sh\n\n"
+            "set -e\n\n"
+            "if [ \"$1\" = \"configure\" ]; then\n"
+            "\tldconfig\n"
+@@ -870,7 +870,7 @@
+   if (this->IsOn("GEN_CPACK_DEBIAN_GENERATE_POSTRM")) {
+     cmGeneratedFileStream out;
+     out.Open(postrm, false, true);
+-    out << "#!/bin/sh\n\n"
++    out << "#!@MEMO_PREFIX@/bin/sh\n\n"
+            "set -e\n\n"
+            "if [ \"$1\" = \"remove\" ]; then\n"
+            "\tldconfig\n"
+diff -ruN a/Source/cmExecProgramCommand.cxx b/Source/cmExecProgramCommand.cxx
+--- a/Source/cmExecProgramCommand.cxx	2026-10-02 10:29:10.000000000 -0500
++++ b/Source/cmExecProgramCommand.cxx	2026-12-05 03:16:03.268192494 -0600
+@@ -206,7 +206,7 @@
+   }
+   fflush(stdout);
+   fflush(stderr);
+-  char const* cmd[] = { "/bin/sh", "-c", command.c_str(), nullptr };
++  char const* cmd[] = { "@MEMO_PREFIX@/bin/sh", "-c", command.c_str(), nullptr };
+   cmsysProcess_SetCommand(cp, cmd);
+ #endif
+ 
+diff -ruN a/Source/cmGhsMultiTargetGenerator.cxx b/Source/cmGhsMultiTargetGenerator.cxx
+--- a/Source/cmGhsMultiTargetGenerator.cxx	2026-10-02 10:29:10.000000000 -0500
++++ b/Source/cmGhsMultiTargetGenerator.cxx	2026-12-05 03:16:03.269722818 -0600
+@@ -380,7 +380,7 @@
+   std::string shell;
+ #else
+   std::string fext = ".sh";
+-  std::string shell = "/bin/sh ";
++  std::string shell = "@MEMO_PREFIX@/bin/sh ";
+ #endif
+ 
+   for (cmCustomCommand const& cc : ccv) {
+diff -ruN a/Source/cmGlobalGhsMultiGenerator.cxx b/Source/cmGlobalGhsMultiGenerator.cxx
+--- a/Source/cmGlobalGhsMultiGenerator.cxx	2026-10-02 10:29:10.000000000 -0500
++++ b/Source/cmGlobalGhsMultiGenerator.cxx	2026-12-05 03:16:03.270866791 -0600
+@@ -240,7 +240,7 @@
+ #ifdef _WIN32
+           "cmd.exe"
+ #else
+-          "/bin/sh"
++          "@MEMO_PREFIX@/bin/sh"
+ #endif
+           "\"\n"
+           "    options = {\"SpecialOptions\"}\n"
+diff -ruN a/Source/cmGlobalXCodeGenerator.cxx b/Source/cmGlobalXCodeGenerator.cxx
+--- a/Source/cmGlobalXCodeGenerator.cxx	2026-10-02 10:29:10.000000000 -0500
++++ b/Source/cmGlobalXCodeGenerator.cxx	2026-12-05 03:16:03.272415365 -0600
+@@ -1908,7 +1908,7 @@
+   buildPhase->AddAttribute("name", this->CreateString(name));
+   buildPhase->AddAttribute("runOnlyForDeploymentPostprocessing",
+                            this->CreateString("0"));
+-  buildPhase->AddAttribute("shellPath", this->CreateString("/bin/sh"));
++  buildPhase->AddAttribute("shellPath", this->CreateString("@MEMO_PREFIX@/bin/sh"));
+   this->AddCommandsToBuildPhase(buildPhase, target, commands, name2);
+   return buildPhase;
+ }
+@@ -2179,7 +2179,7 @@
+   }
+   buildPhase->AddAttribute("runOnlyForDeploymentPostprocessing",
+                            this->CreateString("0"));
+-  buildPhase->AddAttribute("shellPath", this->CreateString("/bin/sh"));
++  buildPhase->AddAttribute("shellPath", this->CreateString("@MEMO_PREFIX@/bin/sh"));
+   buildPhase->AddAttribute("shellScript", this->CreateString(shellScript));
+   buildPhase->AddAttribute("showEnvVarsInLog", this->CreateString("0"));
+ 
+@@ -2255,7 +2255,7 @@
+   buildPhase->AddAttribute("name", this->CreateString(name));
+   buildPhase->AddAttribute("runOnlyForDeploymentPostprocessing",
+                            this->CreateString("0"));
+-  buildPhase->AddAttribute("shellPath", this->CreateString("/bin/sh"));
++  buildPhase->AddAttribute("shellPath", this->CreateString("@MEMO_PREFIX@/bin/sh"));
+   buildPhase->AddAttribute("shellScript", this->CreateString(shellScript));
+   buildPhase->AddAttribute("showEnvVarsInLog", this->CreateString("0"));
+   {
+@@ -3331,7 +3331,7 @@
+   shellBuildPhase->AddAttribute("outputPaths", outputPaths);
+   shellBuildPhase->AddAttribute("runOnlyForDeploymentPostprocessing",
+                                 this->CreateString("0"));
+-  shellBuildPhase->AddAttribute("shellPath", this->CreateString("/bin/sh"));
++  shellBuildPhase->AddAttribute("shellPath", this->CreateString("@MEMO_PREFIX@/bin/sh"));
+   shellBuildPhase->AddAttribute(
+     "shellScript", this->CreateString("# shell script goes here\nexit 0"));
+   shellBuildPhase->AddAttribute("showEnvVarsInLog", this->CreateString("0"));
+diff -ruN a/Source/cmLocalNinjaGenerator.cxx b/Source/cmLocalNinjaGenerator.cxx
+--- a/Source/cmLocalNinjaGenerator.cxx	2026-10-02 10:29:10.000000000 -0500
++++ b/Source/cmLocalNinjaGenerator.cxx	2026-12-05 03:16:03.273719745 -0600
+@@ -522,7 +522,7 @@
+         cmdLines, outputConfig, commandConfig, customStep, target);
+       std::string cmd
+ #ifndef _WIN32
+-        = "/bin/sh "
++        = "@MEMO_PREFIX@/bin/sh "
+ #endif
+         ;
+       cmd += this->ConvertToOutputFormat(
+diff -ruN a/Source/cmLocalUnixMakefileGenerator3.cxx b/Source/cmLocalUnixMakefileGenerator3.cxx
+--- a/Source/cmLocalUnixMakefileGenerator3.cxx	2026-10-02 10:29:10.000000000 -0500
++++ b/Source/cmLocalUnixMakefileGenerator3.cxx	2026-12-05 03:16:03.275072872 -0600
+@@ -85,7 +85,7 @@
+       "$(CTEST_COMMAND) --start-instrumentation $(CMAKE_BINARY_DIR)";
+ #  ifndef _WIN32
+     /*
+-     * On Unix systems, Make will prefix the command with `/bin/sh -c`.
++     * On Unix systems, Make will prefix the command with `@MEMO_PREFIX@/bin/sh -c`.
+      * Use exec so that Make is the parent process of the command.
+      * Add a `;` to convince BSD make to not optimize out the shell.
+      */
+@@ -680,7 +680,7 @@
+   } else {
+ #if !defined(__VMS)
+     makefileStream << "# The shell in which to execute make rules.\n"
+-                      "SHELL = /bin/sh\n"
++                      "SHELL = @MEMO_PREFIX@/bin/sh\n"
+                       "\n";
+ #endif
+   }
+diff -ruN a/Utilities/cmlibarchive/libarchive/archive_write_set_format_shar.c b/Utilities/cmlibarchive/libarchive/archive_write_set_format_shar.c
+--- a/Utilities/cmlibarchive/libarchive/archive_write_set_format_shar.c	2026-10-02 10:29:10.000000000 -0500
++++ b/Utilities/cmlibarchive/libarchive/archive_write_set_format_shar.c	2026-12-05 03:16:03.276720190 -0600
+@@ -165,7 +165,7 @@
+ 
+ 	shar = (struct shar *)a->format_data;
+ 	if (!shar->wrote_header) {
+-		archive_strcat(&shar->work, "#!/bin/sh\n");
++		archive_strcat(&shar->work, "#!@MEMO_PREFIX@/bin/sh\n");
+ 		archive_strcat(&shar->work, "# This is a shell archive\n");
+ 		shar->wrote_header = 1;
+ 	}
