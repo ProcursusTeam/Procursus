@@ -8,13 +8,27 @@ else # ($(MEMO_TARGET),darwin-\*)
 SUBPROJECTS     += bash
 endif # ($(MEMO_TARGET),darwin-\*)
 BASH_VERSION    := 5.3
-BASH_PATCHLEVEL := 0
-DEB_BASH_V      ?= $(BASH_VERSION)
+BASH_PATCHLEVEL := 20
+DEB_BASH_V      ?= $(BASH_VERSION).$(BASH_PATCHLEVEL)
 
 bash-setup: setup
 	$(call DOWNLOAD_FILES,$(BUILD_SOURCE),https://ftpmirror.gnu.org/bash/bash-$(BASH_VERSION).tar.gz{$(comma).sig})
 	$(call PGP_VERIFY,bash-$(BASH_VERSION).tar.gz)
+ifneq ($(BASH_PATCHLEVEL),0)
+	for i in $$(seq -f "bash53-%03g" 1 $(BASH_PATCHLEVEL)); do \
+		$(call DOWNLOAD_FILES,$(BUILD_SOURCE),https://ftpmirror.gnu.org/bash/bash-$(BASH_VERSION)-patches/$${i}{$(comma).sig}); \
+		$(call PGP_VERIFY,$${i}); \
+	done
+endif
 	$(call EXTRACT_TAR,bash-$(BASH_VERSION).tar.gz,bash-$(BASH_VERSION),bash)
+ifneq ($(BASH_PATCHLEVEL),0)
+	for i in $$(seq -f "bash53-%03g" 1 $(BASH_PATCHLEVEL)); do \
+		if [ ! -f $(BUILD_WORK)/bash/$${i}.done ]; then \
+			patch -sN -d $(BUILD_WORK)/bash -p0 < $(BUILD_SOURCE)/$${i} && \
+			touch $(BUILD_WORK)/bash/$${i}.done; \
+		fi; \
+	done
+endif
 	$(call DO_PATCH,bash,bash,-p1)
 	mkdir -p $(BUILD_STAGE)/bash/$(MEMO_PREFIX)/bin
 ifeq (,$(findstring darwin,$(MEMO_TARGET)))
