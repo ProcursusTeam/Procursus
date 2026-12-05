@@ -1,0 +1,15 @@
+Package: jdupes
+Version: @DEB_JDUPES_V@
+Architecture: @DEB_ARCH@
+Maintainer: @DEB_MAINTAINER@
+Section: Utilities
+Priority: optional
+Depends: libxxhash0
+Provides: libjodycode (= 4.3.1), libjodycode4 (= 4.3.1), libjodycode-dev (= 4.3.1)
+Homepage: https://www.jdupes.com/
+Description: powerful duplicate file finder and enhanced fork of fdupes
+ jdupes is a program for identifying and taking actions upon duplicate files.
+ This fork known as 'jdupes' is heavily modified from and improved over the
+ original 'fdupes' by Adrian Lopez.
+ .
+ This package bundles libjodycode 4.3.1 in a single installable package.
