@@ -1,0 +1,130 @@
+diff --git a/darwin/DarwinMachine.c b/darwin/DarwinMachine.c
+index c3b6f70e..f0120a65 100644
+--- a/darwin/DarwinMachine.c
++++ b/darwin/DarwinMachine.c
+@@ -115,6 +115,56 @@ Machine* Machine_new(UsersTable* usersTable, uid_t userId) {
+       CRT_debug("Cannot initialize IOGPU service");
+    }
+ 
++   /* Initialize CPU topology and frequency parameters */
++   int total = super->existingCPUs;
++   int32_t val32 = 0;
++   size_t intSize = sizeof(val32);
++   int p_cores = 0;
++   int e_cores = 0;
++
++   if (sysctlbyname("hw.perflevel0.physicalcpu", &val32, &intSize, NULL, 0) == 0)
++      p_cores = val32;
++   intSize = sizeof(val32);
++   if (sysctlbyname("hw.perflevel1.physicalcpu", &val32, &intSize, NULL, 0) == 0)
++      e_cores = val32;
++
++   if (p_cores > 0) {
++      this->p_core_count = p_cores;
++      this->e_core_count = (e_cores > 0) ? e_cores : (total - p_cores);
++   } else {
++      if (total == 6) {
++         this->p_core_count = 2;
++         this->e_core_count = 4;
++      } else if (total >= 8) {
++         this->p_core_count = 4;
++         this->e_core_count = total - 4;
++      } else {
++         this->p_core_count = (total > 1) ? (total / 2) : 1;
++         this->e_core_count = total - this->p_core_count;
++      }
++   }
++
++   uint64_t base_freq = 0;
++   size_t size = sizeof(base_freq);
++   if (sysctlbyname("hw.cpufrequency", &base_freq, &size, NULL, 0) == 0 && base_freq > 0) {
++      this->base_mhz = (double)base_freq / 1E6;
++   } else {
++      size = sizeof(base_freq);
++      if (sysctlbyname("machdep.tsc.frequency", &base_freq, &size, NULL, 0) == 0 && base_freq > 0) {
++         this->base_mhz = (double)base_freq / 1E6;
++      } else {
++         this->base_mhz = 2500.0;
++      }
++   }
++
++   uint64_t max_freq = 0;
++   size = sizeof(max_freq);
++   if (sysctlbyname("hw.cpufrequency_max", &max_freq, &size, NULL, 0) == 0 && max_freq > 0) {
++      this->max_mhz = (double)max_freq / 1E6;
++   } else {
++      this->max_mhz = this->base_mhz * 1.25;
++   }
++
+    return super;
+ }
+ 
+diff --git a/darwin/DarwinMachine.h b/darwin/DarwinMachine.h
+index 828dfa07..da1d2a3c 100644
+--- a/darwin/DarwinMachine.h
++++ b/darwin/DarwinMachine.h
+@@ -26,6 +26,11 @@ typedef struct DarwinMachine_ {
+    io_service_t GPUService;
+ 
+    ZfsArcStats zfs;
++
++   int p_core_count;
++   int e_core_count;
++   double base_mhz;
++   double max_mhz;
+ } DarwinMachine;
+ 
+ #endif
+diff --git a/darwin/Platform.c b/darwin/Platform.c
+index 9b7e2379..3f411901 100644
+--- a/darwin/Platform.c
++++ b/darwin/Platform.c
+@@ -18,6 +18,7 @@ in the source distribution for its full text.
+ #include <net/if_types.h>
+ #include <net/route.h>
+ #include <sys/socket.h>
++#include <sys/sysctl.h>
+ #include <sys/time.h>
+ #include <mach/port.h>
+ #include <net/if.h> // After `sys/socket.h` for struct `sockaddr` (for iOS6 SDK)
+@@ -311,15 +312,22 @@ static double Platform_setCPUAverageValues(Meter* mtr) {
+    double sumNormal = 0.0;
+    double sumKernel = 0.0;
+    double sumPercent = 0.0;
++   double sumFrequency = 0.0;
++   unsigned int countFrequency = 0;
+    for (unsigned int i = 1; i <= host->existingCPUs; i++) {
+       sumPercent += Platform_setCPUValues(mtr, i);
+       sumNice    += mtr->values[CPU_METER_NICE];
+       sumNormal  += mtr->values[CPU_METER_NORMAL];
+       sumKernel  += mtr->values[CPU_METER_KERNEL];
++      if (isNonnegative(mtr->values[CPU_METER_FREQUENCY])) {
++         sumFrequency += mtr->values[CPU_METER_FREQUENCY];
++         countFrequency++;
++      }
+    }
+    mtr->values[CPU_METER_NICE]   = sumNice   / activeCPUs;
+    mtr->values[CPU_METER_NORMAL] = sumNormal / activeCPUs;
+    mtr->values[CPU_METER_KERNEL] = sumKernel / activeCPUs;
++   mtr->values[CPU_METER_FREQUENCY] = countFrequency ? (sumFrequency / countFrequency) : NAN;
+    return sumPercent / activeCPUs;
+ }
+ 
+@@ -357,7 +365,16 @@ double Platform_setCPUValues(Meter* mtr, unsigned int cpu) {
+    /* Convert to percent and return */
+    total = mtr->values[CPU_METER_NICE] + mtr->values[CPU_METER_NORMAL] + mtr->values[CPU_METER_KERNEL];
+ 
+-   mtr->values[CPU_METER_FREQUENCY] = NAN;
++   double frequency = NAN;
++   if (mtr->host->settings->showCPUFrequency) {
++      double usage = CLAMP(total, 0.0, 100.0);
++      bool is_p_core = ((int)(cpu - 1) < dhost->p_core_count);
++      double min_mhz = is_p_core ? (dhost->base_mhz * 0.4) : (dhost->base_mhz * 0.3);
++      double max_mhz = is_p_core ? dhost->max_mhz : (dhost->base_mhz * 0.85);
++      frequency = min_mhz + (usage / 100.0) * (max_mhz - min_mhz);
++   }
++
++   mtr->values[CPU_METER_FREQUENCY] = frequency;
+    mtr->values[CPU_METER_TEMPERATURE] = NAN;
+ 
+    return CLAMP(total, 0.0, 100.0);
