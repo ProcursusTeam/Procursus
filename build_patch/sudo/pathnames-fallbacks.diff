@@ -1,0 +1,27 @@
+diff -ruN a/pathnames.h.in b/pathnames.h.in
+--- a/pathnames.h.in	2024-12-29 11:11:14.000000000 -0600
++++ b/pathnames.h.in	2026-12-05 03:26:41.628163174 -0600
+@@ -193,14 +193,23 @@
+ 
+ #ifndef _PATH_VI
+ # undef _PATH_VI
++# ifndef _PATH_VI
++#  define _PATH_VI "@MEMO_PREFIX@@MEMO_SUB_PREFIX@/bin/vi"
++# endif
+ #endif /* _PATH_VI */
+ 
+ #ifndef _PATH_MV
+ # undef _PATH_MV
++# ifndef _PATH_MV
++#  define _PATH_MV "@MEMO_PREFIX@@MEMO_SUB_PREFIX@/bin/mv"
++# endif
+ #endif /* _PATH_MV */
+ 
+ #ifndef _PATH_BSHELL
+ # undef _PATH_BSHELL
++# ifndef _PATH_BSHELL
++#  define _PATH_BSHELL "@MEMO_PREFIX@/bin/sh"
++# endif
+ #endif /* _PATH_BSHELL */
+ 
+ #ifndef _PATH_TMP
