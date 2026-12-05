@@ -1,0 +1,127 @@
+diff -ruN a/common/t-exectool.c b/common/t-exectool.c
+--- a/common/t-exectool.c	2024-11-11 03:55:23.000000000 -0600
++++ b/common/t-exectool.c	2026-12-05 03:17:12.921258158 -0600
+@@ -39,8 +39,8 @@
+ test_executing_true (void)
+ {
+   gpg_error_t err;
+-  const char *pgmname     = "/bin/true";
+-  const char *alt_pgmname = "/usr/bin/true";
++  const char *pgmname     = "@MEMO_PREFIX@@MEMO_SUB_PREFIX@/bin/true";
++  const char *alt_pgmname = "@MEMO_PREFIX@/bin/true";
+   const char *argv[]     = { NULL, NULL };
+   char *result;
+   size_t len;
+@@ -73,8 +73,8 @@
+ test_executing_false (void)
+ {
+   gpg_error_t err;
+-  const char *pgmname     = "/bin/false";
+-  const char *alt_pgmname = "/usr/bin/false";
++  const char *pgmname     = "@MEMO_PREFIX@@MEMO_SUB_PREFIX@/bin/false";
++  const char *alt_pgmname = "@MEMO_PREFIX@@MEMO_SUB_PREFIX@/bin/false";
+   const char *argv[]     = { NULL, NULL };
+   char *result;
+   size_t len;
+@@ -102,7 +102,7 @@
+ test_executing_cat (const char *vector)
+ {
+   gpg_error_t err;
+-  const char *argv[] = { "/bin/cat", NULL };
++  const char *argv[] = { "@MEMO_PREFIX@@MEMO_SUB_PREFIX@/bin/cat", NULL };
+   char *result;
+   size_t len;
+ 
+@@ -136,7 +136,7 @@
+ test_catting_cat (void)
+ {
+   gpg_error_t err;
+-  const char *argv[] = { "/bin/cat", "/bin/cat", NULL };
++  const char *argv[] = { "@MEMO_PREFIX@@MEMO_SUB_PREFIX@/bin/cat", "@MEMO_PREFIX@@MEMO_SUB_PREFIX@/bin/cat", NULL };
+   char *result;
+   size_t len;
+   estream_t in;
+diff -ruN a/dirmngr/dns-stuff.c b/dirmngr/dns-stuff.c
+--- a/dirmngr/dns-stuff.c	2026-07-01 08:39:33.000000000 -0500
++++ b/dirmngr/dns-stuff.c	2026-12-05 03:17:12.922785275 -0600
+@@ -116,7 +116,7 @@
+ #define DEFAULT_TIMEOUT 30
+ 
+ 
+-#define RESOLV_CONF_NAME "/etc/resolv.conf"
++#define RESOLV_CONF_NAME "@MEMO_PREFIX@/etc/resolv.conf"
+ 
+ /* Two flags to enable verbose and debug mode.  */
+ static int opt_verbose;
+diff -ruN a/dirmngr/dns.c b/dirmngr/dns.c
+--- a/dirmngr/dns.c	2026-05-13 07:33:59.000000000 -0500
++++ b/dirmngr/dns.c	2026-12-05 03:17:12.924383387 -0600
+@@ -5537,7 +5537,7 @@
+ 	if (!(resconf = dns_resconf_open(&error)))
+ 		goto error;
+ 
+-	if ((error = dns_resconf_loadpath(resconf, "/etc/resolv.conf"))) {
++	if ((error = dns_resconf_loadpath(resconf, "@MEMO_PREFIX@/etc/resolv.conf"))) {
+ 		/*
+ 		 * NOTE: Both the glibc and BIND9 resolvers ignore a missing
+ 		 * /etc/resolv.conf, defaulting to a nameserver of
+@@ -10581,7 +10581,7 @@
+ 		panic("dns_resconf_open: %s", dns_strerror(error));
+ 
+ 	if (!MAIN.resconf.count)
+-		MAIN.resconf.path[MAIN.resconf.count++]	= "/etc/resolv.conf";
++		MAIN.resconf.path[MAIN.resconf.count++]	= "@MEMO_PREFIX@/etc/resolv.conf";
+ 
+ 	for (i = 0; i < MAIN.resconf.count; i++) {
+ 		path	= MAIN.resconf.path[i];
+diff -ruN a/g10/photoid.c b/g10/photoid.c
+--- a/g10/photoid.c	2024-11-11 03:55:26.000000000 -0600
++++ b/g10/photoid.c	2026-12-05 03:17:12.925770179 -0600
+@@ -401,7 +401,7 @@
+       return "xdg-open %I";
+     }
+   else
+-    return "/bin/true";
++    return "@MEMO_PREFIX@@MEMO_SUB_PREFIX@/bin/true";
+ #endif
+ }
+ #endif
+@@ -574,7 +574,7 @@
+ {
+   argv[0] = getenv ("SHELL");
+   if (argv[0] == NULL)
+-    argv[0] = "/bin/sh";
++    argv[0] = "@MEMO_PREFIX@/bin/sh";
+ 
+   argv[1] = "-c";
+   argv[2] = command;
+diff -ruN a/tools/Makefile.am b/tools/Makefile.am
+--- a/tools/Makefile.am	2025-06-20 10:01:32.000000000 -0500
++++ b/tools/Makefile.am	2026-12-05 03:17:12.927366583 -0600
+@@ -246,7 +246,7 @@
+ 	$(mkinstalldirs) $(DESTDIR)$(libexecdir)
+ 	(set -e ;\
+ 	 if [ "$(libexecdir)" != "$(bindir)" ]; then \
+-	   printf '#!/bin/sh\nexec "$(bindir)/gpg-wks-client" "$$@"\n' \
++	   printf '#!@MEMO_PREFIX@/bin/sh\nexec "$(bindir)/gpg-wks-client" "$$@"\n' \
+ 	          > $(DESTDIR)$(libexecdir)/gpg-wks-client ;\
+ 	   chmod +x $(DESTDIR)$(libexecdir)/gpg-wks-client ;\
+ 	 fi )
+diff -ruN a/tools/applygnupgdefaults b/tools/applygnupgdefaults
+--- a/tools/applygnupgdefaults	2025-10-06 05:33:23.000000000 -0500
++++ b/tools/applygnupgdefaults	2026-12-05 03:17:12.928533388 -0600
+@@ -1,4 +1,4 @@
+-#!/bin/sh
++#!@MEMO_PREFIX@/bin/sh
+ # Apply defaults from /etc/gnupg/gpgconf.conf to all users       -*- sh -*-
+ #
+ # Copyright 2007 Free Software Foundation, Inc.
+@@ -68,7 +68,7 @@
+     # but not root
+     [ "${uid:-0}" -eq 0 ] && continue
+     info "running \"gpgconf --apply-defaults\" for $user"
+-    if su -l -s /bin/sh \
++    if su -l -s @MEMO_PREFIX@/bin/sh \
+        -c 'gpgconf --apply-defaults && echo SUCCESS' $user \
+        | tail -1 | grep ^SUCCESS >/dev/null ; then
+       :
