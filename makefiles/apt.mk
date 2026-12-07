@@ -29,6 +29,7 @@ endif
 	fi
 	cp $(BUILD_WORK)/apt/apt-pkg/memrchr.cc $(BUILD_WORK)/apt/ftparchive
 	mkdir -p $(BUILD_WORK)/apt/build
+	sed -i '/#include <algorithm>/a #include <array>' $(BUILD_WORK)/apt/ftparchive/apt-ftparchive.cc
 
 ifneq ($(wildcard $(BUILD_WORK)/apt/.build_complete),)
 apt:
