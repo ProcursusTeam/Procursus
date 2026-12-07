@@ -5,11 +5,11 @@ endif
 ifneq ($(MINIMAL_STRAP),1)
 STRAPPROJECTS     += launchctl
 endif
-LAUNCHCTL_VERSION := 1.2.0
+LAUNCHCTL_VERSION := 1.2.0-1
 DEB_LAUNCHCTL_V   ?= 1:$(LAUNCHCTL_VERSION)
 
 launchctl-setup: setup
-	$(call GITHUB_ARCHIVE,ProcursusTeam,launchctl,$(LAUNCHCTL_VERSION),v$(LAUNCHCTL_VERSION))
+	$(call GITHUB_ARCHIVE,tihmstar,launchctl,$(LAUNCHCTL_VERSION),v$(LAUNCHCTL_VERSION))
 	$(call EXTRACT_TAR,launchctl-$(LAUNCHCTL_VERSION).tar.gz,launchctl-$(LAUNCHCTL_VERSION),launchctl)
 ifeq (,$(findstring bridge,$(MEMO_TARGET)))
 	echo $(BUILD_WORK)/launchctl
@@ -19,13 +19,18 @@ ifeq (,$(findstring bridge,$(MEMO_TARGET)))
 		sed -i "s/$${w}//g" $$f;\
 		done
 endif
+	sed -i 's/git rev\-list \-\-count HEAD/printf ${LAUNCHCTL_VERSION}/g' $(BUILD_WORK)/launchctl/configure.ac
+
 ifneq ($(wildcard $(BUILD_WORK)/launchctl/.build_complete),)
 launchctl:
 	@echo "Using previously built launchctl."
 else
 launchctl: launchctl-setup
 	mkdir -p $(BUILD_STAGE)/launchctl/{$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/{bin,share/man/man{1,5,8}},$(MEMO_PREFIX)/bin}
-	$(MAKE) -C $(BUILD_WORK)/launchctl install \
+	cd $(BUILD_WORK)/launchctl && ./autogen.sh \
+		$(DEFAULT_CONFIGURE_FLAGS)
+	+$(MAKE) -C $(BUILD_WORK)/launchctl
+	+$(MAKE) -C $(BUILD_WORK)/launchctl install \
 		PREFIX="$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)" \
 		DESTDIR="$(BUILD_STAGE)/launchctl"
 ifneq ($(MEMO_SUB_PREFIX),)
