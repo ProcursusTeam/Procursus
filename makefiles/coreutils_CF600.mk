@@ -17,14 +17,11 @@ coreutils_CF600-setup: setup
 	$(call EXTRACT_TAR,coreutils-$(COREUTILS_CF600_VERSION).tar.xz,coreutils-$(COREUTILS_CF600_VERSION),coreutils)
 	touch $(BUILD_WORK)/coreutils/reflink-apfs.patch.done
 	$(call DO_PATCH,coreutils,coreutils,-p1)
-	$(call DOWNLOAD_FILES,$(BUILD_SOURCE), \
-		https://git.cameronkatri.com/getent-darwin/snapshot/getent-darwin-$(GETENTDARWIN_CF600_COMMIT).tar.zst)
-	$(call EXTRACT_TAR,getent-darwin-$(GETENTDARWIN_CF600_COMMIT).tar.zst,getent-darwin-$(GETENTDARWIN_CF600_COMMIT),coreutils/getent-darwin)
+	$(call GIT_CLONE_COMMIT,https://github.com/ProcursusTeam/getent-darwin,$(GETENTDARWIN_CF600_COMMIT),coreutils/getent-darwin)
 ifeq (,$(findstring darwin,$(MEMO_TARGET)))
 	sed -i 's#__FBSDID#//__FBSDID#g' $(BUILD_WORK)/coreutils/getent-darwin/getent.c
 	sed -i 's#__FBSDID#//__FBSDID#g' $(BUILD_WORK)/coreutils/getent-darwin/getutxent.c
 endif
-
 
 ifneq ($(wildcard $(BUILD_WORK)/coreutils/.build_complete),)
 coreutils_CF600:

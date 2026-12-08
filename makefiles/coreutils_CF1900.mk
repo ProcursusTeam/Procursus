@@ -13,7 +13,7 @@ coreutils_CF1900-setup: setup
 	$(call DOWNLOAD_FILES,$(BUILD_SOURCE),https://ftp.gnu.org/gnu/coreutils/coreutils-$(COREUTILS_CF1900_VERSION).tar.xz{$(comma).sig})
 	$(call PGP_VERIFY,coreutils-$(COREUTILS_CF1900_VERSION).tar.xz)
 	$(call EXTRACT_TAR,coreutils-$(COREUTILS_CF1900_VERSION).tar.xz,coreutils-$(COREUTILS_CF1900_VERSION),coreutils)
-	$(call GIT_CLONE_COMMIT,https://git.cameronkatri.com/getent-darwin.git,$(GETENTDARWIN_CF1900_COMMIT),coreutils/getent-darwin)
+	$(call GIT_CLONE_COMMIT,https://github.com/ProcursusTeam/getent-darwin,$(GETENTDARWIN_CF1900_COMMIT),coreutils/getent-darwin)
 
 ifneq ($(wildcard $(BUILD_WORK)/coreutils/.build_complete),)
 coreutils_CF1900:

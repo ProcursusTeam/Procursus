@@ -16,9 +16,7 @@ coreutils_CFbase-setup: setup
 	$(call PGP_VERIFY,coreutils-$(COREUTILS_CFBASE_VERSION).tar.xz)
 	$(call EXTRACT_TAR,coreutils-$(COREUTILS_CFBASE_VERSION).tar.xz,coreutils-$(COREUTILS_CFBASE_VERSION),coreutils)
 	touch $(BUILD_WORK)/coreutils/reflink-apfs.patch.done
-	$(call DOWNLOAD_FILES,$(BUILD_SOURCE), \
-		https://git.cameronkatri.com/getent-darwin/snapshot/getent-darwin-$(GETENTDARWIN_CFBASE_COMMIT).tar.zst)
-	$(call EXTRACT_TAR,getent-darwin-$(GETENTDARWIN_CFBASE_COMMIT).tar.zst,getent-darwin-$(GETENTDARWIN_CFBASE_COMMIT),coreutils/getent-darwin)
+	$(call GIT_CLONE_COMMIT,https://github.com/ProcursusTeam/getent-darwin,$(GETENTDARWIN_CFBASE_COMMIT),coreutils/getent-darwin)
 ifeq (,$(findstring darwin,$(MEMO_TARGET)))
 	sed -i 's#__FBSDID#//__FBSDID#g' $(BUILD_WORK)/coreutils/getent-darwin/getent.c
 	sed -i 's#__FBSDID#//__FBSDID#g' $(BUILD_WORK)/coreutils/getent-darwin/getutxent.c
