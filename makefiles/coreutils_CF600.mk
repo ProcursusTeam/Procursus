@@ -12,6 +12,7 @@ COREUTILS_CFBASE_CONFIGURE_ARGS += --program-prefix=$(GNU_PREFIX)
 endif
 
 coreutils_CF600-setup: setup
+	rm -rf $(BUILD_WORK)/coreutils
 	$(call DOWNLOAD_FILES,$(BUILD_SOURCE),https://mirrors.kernel.org/gnu/coreutils/coreutils-$(COREUTILS_CF600_VERSION).tar.xz{$(comma).sig})
 	$(call PGP_VERIFY,coreutils-$(COREUTILS_CF600_VERSION).tar.xz)
 	$(call EXTRACT_TAR,coreutils-$(COREUTILS_CF600_VERSION).tar.xz,coreutils-$(COREUTILS_CF600_VERSION),coreutils)

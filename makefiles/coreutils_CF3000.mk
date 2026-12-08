@@ -10,6 +10,7 @@ COREUTILS_CF3000_CONFIGURE_ARGS += --program-prefix=$(GNU_PREFIX)
 endif
 
 coreutils_CF3000-setup: setup
+	rm -rf $(BUILD_WORK)/coreutils
 	$(call DOWNLOAD_FILES,$(BUILD_SOURCE),https://ftp.gnu.org/gnu/coreutils/coreutils-$(COREUTILS_CF3000_VERSION).tar.xz{$(comma).sig})
 	$(call PGP_VERIFY,coreutils-$(COREUTILS_CF3000_VERSION).tar.xz)
 	$(call EXTRACT_TAR,coreutils-$(COREUTILS_CF3000_VERSION).tar.xz,coreutils-$(COREUTILS_CF3000_VERSION),coreutils)
