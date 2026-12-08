@@ -1,17 +1,17 @@
-From a9422f122fb1e249ef0756887a7c371946946ad5 Mon Sep 17 00:00:00 2001
+From 0e85308abb6af0a980fefc6f266d1a4b9f584a5f Mon Sep 17 00:00:00 2001
 From: tihmstar <tihmstar@gmail.com>
-Date: Thu, 3 Sep 2026 15:20:10 +0900
+Date: Mon, 7 Dec 2026 05:14:32 +0000
 Subject: [PATCH] bettercrypt
 
 ---
- passwd/file_passwd.c |  2 ++
- passwd/passwd.c      | 11 ++---------
+ passwd.tproj/file_passwd.c |  2 ++
+ passwd.tproj/passwd.c      | 11 ++---------
  2 files changed, 4 insertions(+), 9 deletions(-)
 
-diff --git a/passwd/file_passwd.c b/passwd/file_passwd.c
+diff --git a/passwd.tproj/file_passwd.c b/passwd.tproj/file_passwd.c
 index 62d27f3..669aa6c 100644
---- a/passwd/file_passwd.c
-+++ b/passwd/file_passwd.c
+--- a/passwd.tproj/file_passwd.c
++++ b/passwd.tproj/file_passwd.c
 @@ -233,5 +233,7 @@ file_passwd(char *uname, char *locn)
  
  	fclose(fp);
@@ -20,10 +20,10 @@ index 62d27f3..669aa6c 100644
 +
  	return 0;
  }
-diff --git a/passwd/passwd.c b/passwd/passwd.c
-index 877036e..5f5a372 100644
---- a/passwd/passwd.c
-+++ b/passwd/passwd.c
+diff --git a/passwd.tproj/passwd.c b/passwd.tproj/passwd.c
+index 5d243f6..fc2aed4 100644
+--- a/passwd.tproj/passwd.c
++++ b/passwd.tproj/passwd.c
 @@ -25,6 +25,7 @@
  #define _PASSWD_FILE "/etc/master.passwd"
  
@@ -57,5 +57,5 @@ index 877036e..5f5a372 100644
  	*old_clear = obuf;
  	*new_clear = nbuf;
 -- 
-2.50.1 
+2.55.0
 

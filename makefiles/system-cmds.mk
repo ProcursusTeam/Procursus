@@ -21,6 +21,12 @@ system-cmds-setup: system-cmds_CF1700-setup
 system-cmds: system-cmds_CF1700
 system-cmds-package: system-cmds_CF1700-package
 
+else ifeq ($(shell [ "$(CFVER_WHOLE)" -ge 1500 ] && echo 1),1)
+SYSTEM-CMDS_VERSION := $(SYSTEM-CMDS_CF1500_VERSION)
+system-cmds-setup: system-cmds_CF1500-setup
+system-cmds: system-cmds_CF1500
+system-cmds-package: system-cmds_CF1500-package
+
 else
 SYSTEM-CMDS_VERSION := $(SYSTEM-CMDS_CFbase_VERSION)
 system-cmds-setup: system-cmds_CFbase-setup

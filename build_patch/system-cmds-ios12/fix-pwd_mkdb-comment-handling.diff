@@ -1,0 +1,28 @@
+From fc42532c87fe448af242f124515a4947fdf25788 Mon Sep 17 00:00:00 2001
+From: tihmstar <tihmstar@gmail.com>
+Date: Mon, 7 Dec 2026 05:15:56 +0000
+Subject: [PATCH] fix pwd_mkdb-comment-handling
+
+---
+ pwd_mkdb.tproj/pwd_mkdb.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pwd_mkdb.tproj/pwd_mkdb.c b/pwd_mkdb.tproj/pwd_mkdb.c
+index 7d02422..598d67f 100644
+--- a/pwd_mkdb.tproj/pwd_mkdb.c
++++ b/pwd_mkdb.tproj/pwd_mkdb.c
+@@ -509,8 +509,10 @@ db_store(FILE *fp, FILE *oldfp, DB *edp, DB *dp, struct passwd *pw,
+ 	for (cnt = 1; scan(fp, pw, &flags); ++cnt) {
+ 
+ #ifdef __APPLE__
+-		if (pw->pw_name == NULL)
++		if (pw->pw_name == NULL) {
++			cnt--;
+ 			continue;
++		}
+ #endif
+ 
+ 		if (firsttime) {
+-- 
+2.55.0
+

@@ -20,6 +20,9 @@ setup: setup_CF1900
 else ifeq ($(shell [ "$(CFVER_WHOLE)" -ge 1700 ] && echo 1),1)
 setup: setup_CF1700
 
+else ifeq ($(shell [ "$(CFVER_WHOLE)" -ge 1500 ] && echo 1),1)
+setup: setup_CF1500
+
 else ifeq ($(shell [ "$(CFVER_WHOLE)" -ge 1100 ] && echo 1),1)
 setup: setup_CF1100
 
