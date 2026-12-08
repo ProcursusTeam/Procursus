@@ -10,7 +10,7 @@ uuid_CFbase-setup: setup file-setup libmd
 	cp -a $(BUILD_WORK)/file/config.sub $(BUILD_WORK)/uuid
 	sed -i 's/-c -s -m/-c -m/g' $(BUILD_WORK)/uuid/Makefile.in
 	sed -i 's/uname/echo Darwin/g' $(BUILD_WORK)/uuid/configure.ac
-	rm $(BUILD_WORK)/uuid/{ltmain.sh,configure,libtool.m4}
+	rm -f $(BUILD_WORK)/uuid/{ltmain.sh,configure,libtool.m4}
 	cat /usr/share/aclocal/{libtool,ltoptions,ltsugar,ltversion,lt~obsolete}.m4 > $(BUILD_WORK)/uuid/libtool.m4 
 
 ifneq ($(wildcard $(BUILD_WORK)/uuid/.build_complete),)
