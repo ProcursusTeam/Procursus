@@ -10,11 +10,11 @@ STRAPPROJECTS      += uikittools
 endif
 endif
 UIKITTOOLS_VERSION := 2.1.8
+UIKITTOOLS_COMMIT := 795948e81e6efeb32ece3deb6092cda2a9bf5f99
 DEB_UIKITTOOLS_V   ?= $(UIKITTOOLS_VERSION)
 
 uikittools-setup: setup
-	$(call GITHUB_ARCHIVE,ProcursusTeam,uikittools-ng,$(UIKITTOOLS_VERSION),v$(UIKITTOOLS_VERSION))
-	$(call EXTRACT_TAR,uikittools-ng-$(UIKITTOOLS_VERSION).tar.gz,uikittools-ng-$(UIKITTOOLS_VERSION),uikittools)
+	$(call GIT_CLONE_COMMIT,https://github.com/tihmstar/uikittools-ng,$(UIKITTOOLS_COMMIT),uikittools)
 
 ifneq (,$(findstring darwin,$(MEMO_TARGET)))
 UIKITTOOLS_MAKE_ARGS += NO_COMPAT=1

@@ -171,6 +171,8 @@ endif
 	@cp -af $(TARGET_SYSROOT)/usr/include/spawn.h $(BUILD_BASE)/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include/spawn.h
 
 	@# Patch headers from $(BARE_PLATFORM).sdk
+	@cp -na $(MACOSX_SYSROOT)/System/Library/Frameworks/CoreFoundation.framework/Headers/{CFUserNotification,CFXMLNode,CFXMLParser}.h $(BUILD_BASE)$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include/CoreFoundation
+	@sed -E '\+#include <CoreFoundation/CFBundle.h>+a #include <CoreFoundation/CFUserNotification.h>\n#include <CoreFoundation/CFXMLNode.h>\n#include <CoreFoundation/CFXMLParser.h>' < $(TARGET_SYSROOT)/System/Library/Frameworks/CoreFoundation.framework/Headers/CoreFoundation.h > $(BUILD_BASE)$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include/CoreFoundation/CoreFoundation.h
 	@if [ -f $(TARGET_SYSROOT)/System/Library/Frameworks/CoreFoundation.framework/Headers/CFUserNotification.h ]; then sed -E 's/API_UNAVAILABLE(ios, watchos, tvos)//g' < $(TARGET_SYSROOT)/System/Library/Frameworks/CoreFoundation.framework/Headers/CFUserNotification.h > $(BUILD_BASE)$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include/CoreFoundation/CFUserNotification.h; fi
 	@if [ -f $(TARGET_SYSROOT)/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h ]; then sed 's/__attribute__ ((format_arg(A)))//g' < $(TARGET_SYSROOT)/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h > $(BUILD_BASE)$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include/Foundation/NSObjCRuntime.h; fi
 	@if [ -f $(TARGET_SYSROOT)/System/Library/Frameworks/Foundation.framework/Headers/NSURLSession.h ]; then sed 's/_Nullable_result//g' < $(TARGET_SYSROOT)/System/Library/Frameworks/Foundation.framework/Headers/NSURLSession.h > $(BUILD_BASE)$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include/Foundation/NSURLSession.h; fi
