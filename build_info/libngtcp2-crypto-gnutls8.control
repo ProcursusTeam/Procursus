@@ -2,7 +2,7 @@ Package: libngtcp2-crypto-gnutls8
 Version: @DEB_NGTCP2_V@
 Architecture: @DEB_ARCH@
 Maintainer: @DEB_MAINTAINER@
-Depends: libgnutls30 (>= 3.7.0)
+Depends: libgnutls30 (>= 3.8.14)
 Section: Libraries
 Priority: standard
 Homepage: https://nghttp2.org/ngtcp2/

@@ -1,0 +1,19 @@
+Package: libngtcp2-crypto-ossl-dev
+Version: @DEB_NGTCP2_V@
+Architecture: @DEB_ARCH@
+Maintainer: @DEB_MAINTAINER@
+Depends: libngtcp2-crypto-ossl0 (= @DEB_NGTCP2_V@)
+Section: Development
+Priority: optional
+Homepage: https://github.com/ngtcp2/ngtcp2
+Description: development files for crypto helper library (OpenSSL)
+ ngtcp2 project is an implementation of QUIC protocol,
+ standardized in RFC 9000.
+ .
+ QUIC is a transport protocol that multiplexes stream of
+ data over UDP, providing low-latency, secure and reliable
+ connections.
+ .
+ This package contains the development files.
+ .
+ TLS support is provided by OpenSSL.
