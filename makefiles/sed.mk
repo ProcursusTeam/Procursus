@@ -11,7 +11,7 @@ STRAPPROJECTS += sed
 else # ($(MEMO_TARGET),darwin-\*)
 SUBPROJECTS   += sed
 endif # ($(MEMO_TARGET),darwin-\*)
-SED_VERSION   := 4.9
+SED_VERSION   := 4.10
 DEB_SED_V     ?= $(SED_VERSION)
 
 sed-setup: setup
