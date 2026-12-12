@@ -3,7 +3,7 @@ $(error Use the main Makefile)
 endif
 
 SUBPROJECTS     += jansson
-JANSSON_VERSION := 2.14
+JANSSON_VERSION := 2.15.1
 DEB_JANSSON_V   ?= $(JANSSON_VERSION)
 
 jansson-setup: setup
