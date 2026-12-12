@@ -3,7 +3,7 @@ $(error Use the main Makefile)
 endif
 
 STRAPPROJECTS += lz4
-LZ4_VERSION   := 1.10.0
+LZ4_VERSION   := 1.11.1
 DEB_LZ4_V     ?= $(LZ4_VERSION)
 
 lz4-setup: setup
@@ -15,7 +15,6 @@ lz4:
 	@echo "Using previously built lz4."
 else
 lz4: lz4-setup
-	sed -i 's/\<ln -s\>/$(LN_S)/g' $(BUILD_WORK)/lz4/Makefile.inc
 	TARGET_OS=Darwin \
 		$(MAKE) -C $(BUILD_WORK)/lz4 install \
 		PREFIX=$(MEMO_PREFIX)$(MEMO_SUB_PREFIX) \
