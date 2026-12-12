@@ -3,14 +3,13 @@ $(error Use the main Makefile)
 endif
 
 SUBPROJECTS       += rtmpdump
-RTMPDUMP_VERSION  := 2.4
-RTMPDUMP_SHORT_V1 := 20151223
-RTMPDUMP_SHORT_V2 := gitfa8646d.1
+RTMPDUMP_VERSION  := 2.6
 DEB_RTMPDUMP_V    ?= $(RTMPDUMP_VERSION)+$(RTMPDUMP_SHORT_V1).$(RTMPDUMP_SHORT_V2)-1
 
 rtmpdump-setup: setup
-	$(call DOWNLOAD_FILES,$(BUILD_SOURCE),http://deb.debian.org/debian/pool/main/r/rtmpdump/rtmpdump_$(RTMPDUMP_VERSION)+$(RTMPDUMP_SHORT_V1).$(RTMPDUMP_SHORT_V2).orig.tar.gz)
-	$(call EXTRACT_TAR,rtmpdump_$(RTMPDUMP_VERSION)+$(RTMPDUMP_SHORT_V1).$(RTMPDUMP_SHORT_V2).orig.tar.gz,rtmpdump-$(RTMPDUMP_SHORT_V1),rtmpdump)
+	$(call DOWNLOAD_FILES,$(BUILD_SOURCE),http://deb.debian.org/debian/pool/main/r/rtmpdump/rtmpdump_$(RTMPDUMP_VERSION).orig.tar.xz)
+	$(call EXTRACT_TAR,rtmpdump_$(RTMPDUMP_VERSION).orig.tar.xz,rtmpdump-$(RTMPDUMP_VERSION),rtmpdump)
+	$(call DO_PATCH,rtmpdump,rtmpdump,-p1)
 
 ifneq ($(wildcard $(BUILD_WORK)/rtmpdump/.build_complete),)
 rtmpdump:
