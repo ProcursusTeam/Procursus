@@ -2,7 +2,11 @@ ifneq ($(PROCURSUS),1)
 $(error Use the main Makefile)
 endif
 
+ifeq (,$(findstring darwin,$(MEMO_TARGET)))
 STRAPPROJECTS         += havoc-keyring
+else
+SUBPROJECTS           += havoc-keyring
+endif
 HAVOC_KEYRING_VERSION := 2022.06.03
 DEB_HAVOC_KEYRING_V   ?= $(HAVOC_KEYRING_VERSION)-1
 

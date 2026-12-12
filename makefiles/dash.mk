@@ -2,8 +2,11 @@ ifneq ($(PROCURSUS),1)
 $(error Use the main Makefile)
 endif
 
-
+ifeq (,$(findstring darwin,$(MEMO_TARGET)))
 STRAPPROJECTS += dash
+else
+SUBPROJECTS   += dash
+endif
 DASH_VERSION  := 0.5.13.5
 DEB_DASH_V    ?= $(DASH_VERSION)
 

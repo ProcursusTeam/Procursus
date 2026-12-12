@@ -2,7 +2,11 @@ ifneq ($(PROCURSUS),1)
 $(error Use the main Makefile)
 endif
 
+ifeq (,$(findstring darwin,$(MEMO_TARGET)))
 STRAPPROJECTS          += chariz-keyring
+else
+SUBPROJECTS            += chariz-keyring
+endif
 CHARIZ_KEYRING_VERSION := 2021.07.18
 DEB_CHARIZ_KEYRING_V   ?= $(CHARIZ_KEYRING_VERSION)-1
 

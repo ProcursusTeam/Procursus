@@ -2,7 +2,11 @@ ifneq ($(PROCURSUS),1)
 $(error Use the main Makefile)
 endif
 
+ifeq (,$(findstring darwin,$(MEMO_TARGET)))
 STRAPPROJECTS += vi
+else
+SUBPROJECTS   += vi
+endif
 VI_VERSION    := 070224
 DEB_VI_V      ?= $(VI_VERSION)
 

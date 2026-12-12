@@ -2,7 +2,11 @@ ifneq ($(PROCURSUS),1)
 $(error Use the main Makefile)
 endif
 
+ifeq (,$(findstring darwin,$(MEMO_TARGET)))
 STRAPPROJECTS   += libedit
+else
+SUBPROJECTS     += libedit
+endif
 LIBEDIT_VERSION := 3.1
 LIBEDIT_DATE    := 20260512
 DEB_LIBEDIT_V   ?= $(LIBEDIT_VERSION)-$(LIBEDIT_DATE)

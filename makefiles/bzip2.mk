@@ -2,7 +2,11 @@ ifneq ($(PROCURSUS),1)
 $(error Use the main Makefile)
 endif
 
+ifeq (,$(findstring darwin,$(MEMO_TARGET)))
 STRAPPROJECTS += bzip2
+else
+SUBPROJECTS   += bzip2
+endif
 BZIP2_VERSION := 1.0.8
 DEB_BZIP2_V   ?= $(BZIP2_VERSION)-1
 

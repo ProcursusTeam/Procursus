@@ -2,11 +2,11 @@ ifneq ($(PROCURSUS),1)
 $(error Use the main Makefile)
 endif
 
-ifneq ($(MEMO_TARGET),darwin-\*)
+ifeq (,$(findstring darwin,$(MEMO_TARGET)))
 STRAPPROJECTS    += readline
-else # ($(MEMO_TARGET),darwin-\*)
+else # (,$(findstring darwin,$(MEMO_TARGET)))
 SUBPROJECTS      += readline
-endif # ($(MEMO_TARGET),darwin-\*)
+endif # (,$(findstring darwin,$(MEMO_TARGET)))
 READLINE_VERSION := 8.3
 READLINE_PATCH   := 0
 DEB_READLINE_V   ?= $(READLINE_VERSION).$(READLINE_PATCH)-1

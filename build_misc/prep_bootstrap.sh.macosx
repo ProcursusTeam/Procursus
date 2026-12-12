@@ -1,0 +1,6 @@
+#!/bin/sh
+
+@MEMO_PREFIX@@MEMO_SUB_PREFIX@/libexec/firmware
+@MEMO_PREFIX@/Library/dpkg/info/apt.postinst configure 999999
+
+rm -f @MEMO_PREFIX@/prep_bootstrap.sh

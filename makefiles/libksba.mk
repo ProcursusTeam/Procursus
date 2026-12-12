@@ -2,7 +2,7 @@ ifneq ($(PROCURSUS),1)
 $(error Use the main Makefile)
 endif
 
-STRAPPROJECTS += libksba
+SUBPROJECTS   += libksba
 KSBA_VERSION  := 1.8.0
 DEB_KSBA_V    ?= $(KSBA_VERSION)
 

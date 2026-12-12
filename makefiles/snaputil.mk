@@ -2,7 +2,11 @@ ifneq ($(PROCURSUS),1)
 $(error Use the main Makefile)
 endif
 
+ifeq (,$(findstring darwin,$(MEMO_TARGET)))
 STRAPPROJECTS    += snaputil
+else
+SUBPROJECTS      += snaputil
+endif
 SNAPUTIL_VERSION := 12.3
 DEB_SNAPUTIL_V   ?= $(SNAPUTIL_VERSION)
 

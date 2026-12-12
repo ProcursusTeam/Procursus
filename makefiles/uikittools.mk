@@ -2,7 +2,7 @@ ifneq ($(PROCURSUS),1)
 $(error Use the main Makefile)
 endif
 
-ifneq (,$(findstring bridgeos,$(MEMO_TARGET)))
+ifeq ($(shell grep -qE 'bridgeos|darwin' <<< $(MEMO_TARGET) && echo 1),1)
 SUBPROJECTS        += uikittools
 else
 STRAPPROJECTS      += uikittools
