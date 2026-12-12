@@ -7,7 +7,7 @@ STRAPPROJECTS += grep
 else # ($(MEMO_TARGET),darwin-\*)
 SUBPROJECTS   += grep
 endif # ($(MEMO_TARGET),darwin-\*)
-GREP_VERSION  := 3.11
+GREP_VERSION  := 3.12
 DEB_GREP_V    ?= $(GREP_VERSION)
 
 grep-setup: setup
