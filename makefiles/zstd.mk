@@ -3,7 +3,7 @@ $(error Use the main Makefile)
 endif
 
 STRAPPROJECTS += zstd
-ZSTD_VERSION  := 1.5.7
+ZSTD_VERSION  := 1.6.0
 DEB_ZSTD_V    ?= $(ZSTD_VERSION)
 
 zstd-setup: setup
