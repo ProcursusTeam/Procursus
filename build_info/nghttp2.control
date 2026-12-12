@@ -1,0 +1,13 @@
+Package: nghttp2
+Architecture: @DEB_ARCH@
+Version: @DEB_NGHTTP2_V@
+Priority: optional
+Section: Networking
+Maintainer: @DEB_MAINTAINER@
+Depends: nghttp2-client (>= @DEB_NGHTTP2_V@), nghttp2-proxy (>= @DEB_NGHTTP2_V@), nghttp2-server (>= @DEB_NGHTTP2_V@)
+Homepage: https://nghttp2.org/
+Description: server, proxy and client implementing HTTP/2
+ This package will install a set of programs implementing the HTTP/2
+ protocol: a standalone server (nghttp2-server), a reverse proxy
+ (nghttp2-proxy) and a client (nghttp2-client). It provides no files
+ on its own and is not necessary for these programs to work.

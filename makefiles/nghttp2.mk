@@ -3,7 +3,7 @@ $(error Use the main Makefile)
 endif
 
 SUBPROJECTS     += nghttp2
-NGHTTP2_VERSION := 1.61.0
+NGHTTP2_VERSION := 1.71.0
 DEB_NGHTTP2_V   ?= $(NGHTTP2_VERSION)
 
 ##### EVALUATE WHETHER THIS NEEDS LAUNCHDAEMONS AT A LATER DATE #####
@@ -30,14 +30,19 @@ nghttp2: nghttp2-setup openssl libc-ares libev jansson libjemalloc libevent nght
 	+$(MAKE) -C $(BUILD_WORK)/nghttp2
 	+$(MAKE) -C $(BUILD_WORK)/nghttp2 install \
 		DESTDIR="$(BUILD_STAGE)/nghttp2"
+	+$(MEMO_MANPAGE_COMPCMD) $(MEMO_MANPAGE_COMPFLGS) $(BUILD_STAGE)/nghttp2/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/doc/nghttp2/README.rst
 	$(call AFTER_BUILD,copy)
 endif
 
 nghttp2-package: nghttp2-stage
 	# nghttp2.mk Package Structure
-	rm -rf $(BUILD_DIST)/libnghttp2-{14,dev} $(BUILD_DIST)/nghttp2-{client,proxy,server}
+	rm -rf $(BUILD_DIST)/libnghttp2-{14,dev} $(BUILD_DIST)/nghttp2-{client,proxy,server} $(BUILD_DIST)/nghttp2
 	mkdir -p $(BUILD_DIST)/libnghttp2-{14,dev}/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/lib \
-		$(BUILD_DIST)/nghttp2-{proxy,server,client}/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/{bin,share/man/man1}
+		$(BUILD_DIST)/nghttp2-{proxy,server,client}/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/{bin,share/man/man1} \
+		$(BUILD_DIST)/nghttp2/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/doc/nghttp2
+
+	# nghttp2.mk Prep nghttp2
+	cp -a $(BUILD_STAGE)/nghttp2/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/doc/nghttp2/README.rst$(MEMO_MANPAGE_SUFFIX) $(BUILD_DIST)/nghttp2/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/doc/nghttp2
 
 	# nghttp2.mk Prep libnghttp2-14
 	cp -a $(BUILD_STAGE)/nghttp2/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/lib/libnghttp2.14.dylib $(BUILD_DIST)/libnghttp2-14/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/lib
@@ -49,7 +54,6 @@ nghttp2-package: nghttp2-stage
 	# nghttp2.mk Prep nghttp2-proxy
 	cp -a $(BUILD_STAGE)/nghttp2/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/bin/nghttpx $(BUILD_DIST)/nghttp2-proxy/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/bin
 	cp -a $(BUILD_STAGE)/nghttp2/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/man/man1/nghttpx.1$(MEMO_MANPAGE_SUFFIX) $(BUILD_DIST)/nghttp2-proxy/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/man/man1
-	cp -a $(BUILD_STAGE)/nghttp2/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/nghttp2 $(BUILD_DIST)/nghttp2-proxy/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share
 
 	# nghttp2.mk Prep nghttp2-server
 	cp -a $(BUILD_STAGE)/nghttp2/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/bin/nghttpd $(BUILD_DIST)/nghttp2-server/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/bin
@@ -71,8 +75,9 @@ nghttp2-package: nghttp2-stage
 	$(call PACK,nghttp2-proxy,DEB_NGHTTP2_V)
 	$(call PACK,nghttp2-server,DEB_NGHTTP2_V)
 	$(call PACK,nghttp2-client,DEB_NGHTTP2_V)
+	$(call PACK,nghttp2,DEB_NGHTTP2_V)
 
 	# nghttp2.mk Build cleanup
-	rm -rf $(BUILD_DIST)/libnghttp2-{14,dev} $(BUILD_DIST)/nghttp2-{client,proxy,server}
+	rm -rf $(BUILD_DIST)/libnghttp2-{14,dev} $(BUILD_DIST)/nghttp2-{client,proxy,server} $(BUILD_DIST)/nghttp2
 
 .PHONY: nghttp2 nghttp2-package
