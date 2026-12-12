@@ -2,7 +2,7 @@ Package: libplist-utils
 Version: @DEB_LIBPLIST_V@
 Architecture: @DEB_ARCH@
 Maintainer: @DEB_MAINTAINER@
-Depends: libplist3 (>= 2.2.0)
+Depends: libplist-2.0-12 (>= 2.8.0)
 Conflicts: libplist (<< 99)
 Section: Utilities
 Priority: standard

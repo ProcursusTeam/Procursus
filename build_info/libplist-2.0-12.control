@@ -1,4 +1,4 @@
-Package: libplist3
+Package: libplist-2.0-12
 Version: @DEB_LIBPLIST_V@
 Architecture: @DEB_ARCH@
 Maintainer: @DEB_MAINTAINER@
