@@ -7,6 +7,7 @@ TEXINFO_VERSION := 7.3
 DEB_TEXINFO_V   ?= $(TEXINFO_VERSION)
 
 ## This is super broken, someone should fix it
+## 2026-12-13: This only works if the compiler (Xcode) used to compile perl exists on this machine
 
 texinfo-setup: setup
 	$(call DOWNLOAD_FILES,$(BUILD_SOURCE),https://ftp.gnu.org/gnu/texinfo/texinfo-$(TEXINFO_VERSION).tar.xz{$(comma).sig})
