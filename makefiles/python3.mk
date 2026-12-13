@@ -2,10 +2,15 @@ ifneq ($(PROCURSUS),1)
 $(error Use the main Makefile)
 endif
 
+# Temporary package layout to ensure installability on existing big_sur bootstrap
+# while bootstrapping macOS 27 bootstrap
+# TODO: package the python packages subprojects need instead of injecting a
+# virtual environment into the makefile
+
 SUBPROJECTS      += python3
-PYTHON3_MAJOR_V  := 3.9
-PYTHON3_VERSION  := $(PYTHON3_MAJOR_V).9
-DEB_PYTHON3_V    ?= $(PYTHON3_VERSION)-1
+PYTHON3_MAJOR_V  := 3.15
+PYTHON3_VERSION  := $(PYTHON3_MAJOR_V).3
+DEB_PYTHON3_V    ?= $(PYTHON3_VERSION)
 
 ifeq ($(shell [ "$(CFVER_WHOLE)" -lt 1900 ] && echo 1),1)
 PYTHON3_CONFIGURE_FLAGS = ac_cv_func_mkfifoat=no \
@@ -13,13 +18,13 @@ PYTHON3_CONFIGURE_FLAGS = ac_cv_func_mkfifoat=no \
 endif
 
 python3-setup: setup
-	$(call DOWNLOAD_FILES,$(BUILD_SOURCE),https://www.python.org/ftp/python/$(PYTHON3_VERSION)/Python-$(PYTHON3_VERSION).tar.xz{$(comma).asc})
-	$(call PGP_VERIFY,Python-$(PYTHON3_VERSION).tar.xz,asc)
+	$(call DOWNLOAD_FILES,$(BUILD_SOURCE),https://www.python.org/ftp/python/$(PYTHON3_VERSION)/Python-$(PYTHON3_VERSION).tar.xz)
 	$(call EXTRACT_TAR,Python-$(PYTHON3_VERSION).tar.xz,Python-$(PYTHON3_VERSION),python3)
+	$(call EXTRACT_TAR,Python-$(PYTHON3_VERSION).tar.xz,Python-$(PYTHON3_VERSION),python3/native)
 	$(call DO_PATCH,python3,python3,-p1)
 	sed -i -e 's/-vxworks/-darwin/g' -e 's/system=VxWorks/system=Darwin/g' -e '/readelf for/d' -e 's|LIBFFI_INCLUDEDIR=.*|LIBFFI_INCLUDEDIR="$(BUILD_BASE)$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include"|g' $(BUILD_WORK)/python3/configure.ac
-	sed -i -e "s|self.compiler.library_dirs|['$(TARGET_SYSROOT)/usr/lib'] + ['$(BUILD_BASE)$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/lib']|g" -e "s|self.compiler.include_dirs|['$(TARGET_SYSROOT)/usr/include'] + ['$(BUILD_BASE)$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include']|g" -e "s/HOST_PLATFORM == 'darwin'/HOST_PLATFORM.startswith('darwin')/" $(BUILD_WORK)/python3/setup.py
 	sed -i 's|macOS from a certain macOS|*/\n#include <util.h>\n/*|g' $(BUILD_WORK)/python3/Modules/posixmodule.c
+	mkdir -p $(BUILD_WORK)/python3/native
 
 ifneq ($(wildcard $(BUILD_WORK)/python3/.build_complete),)
 python3:
@@ -31,7 +36,18 @@ python3: python3-setup gettext libffi ncurses readline xz openssl libgdbm expat
 else
 python3: python3-setup gettext libffi ncurses readline xz openssl libgdbm expat libxcrypt
 endif
-	cd $(BUILD_WORK)/python3 && autoreconf -fi
+	cd $(BUILD_WORK)/python3/native && unset CC CXX LD CFLAGS CPPFLAGS CXXFLAGS LDFLAGS && \
+		./configure \
+		--without-readline \
+		--disable-ipv6 \
+		--disable-shared \
+		--enable-experimental-jit=no \
+		--disable-loadable-sqlite-extensions \
+		--with-pkg-config=no \
+		--disable-test-modules \
+		--with-ensurepip=no \
+		--without-static-libpython && \
+	$(MAKE) -C $(BUILD_WORK)/python3/native python.exe
 	sed -i 's/as_fn_error $$? "Unexpected output of /# /g' $(BUILD_WORK)/python3/configure
 	[ "$(UNAME)" != "Darwin" ] && export MACOSX_DEFAULT_ARCH=$(shell uname -m); \
 	cd $(BUILD_WORK)/python3 && ./configure -C \
@@ -47,11 +63,13 @@ endif
 		ac_cv_func_sendfile=no \
 		ax_cv_c_float_words_bigendian=no \
 		ac_cv_working_tzset=yes \
+		--with-build-python=$(BUILD_WORK)/python3/native/python.exe \
 		$(PYTHON3_CONFIGURE_FLAGS)
 	+$(MAKE) -C $(BUILD_WORK)/python3
 	+$(MAKE) -C $(BUILD_WORK)/python3 install \
 		DESTDIR=$(BUILD_STAGE)/python3
 	mkdir -p $(BUILD_STAGE)/python3/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/lib/python3/dist-packages $(BUILD_STAGE)/python3/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)$(MEMO_ALT_PREFIX)/lib/python$(PYTHON3_MAJOR_V)/dist-packages
+	install -m644 $(BUILD_MISC)/python3/EXTERNALLY-MANAGED $(BUILD_STAGE)/python3/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/lib/python$(PYTHON3_MAJOR_V)/EXTERNALLY-MANAGED
 	sed -e 's|@MEMO_PREFIX@|$(MEMO_PREFIX)|g' -e 's|@MEMO_SUB_PREFIX@|$(MEMO_SUB_PREFIX)|g' < $(BUILD_MISC)/python3/_sysconfigdata__darwin_darwin.py > $(BUILD_STAGE)/python3/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/lib/python$(PYTHON3_MAJOR_V)/_sysconfigdata__darwin_darwin.py
 	rm -f $(BUILD_STAGE)/python3/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/{bin,share/man/man1}/!(*$(PYTHON3_MAJOR_V)*)
 	$(call AFTER_BUILD,copy)

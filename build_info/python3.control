@@ -2,7 +2,7 @@ Package: python3
 Maintainer: @DEB_MAINTAINER@
 Architecture: @DEB_ARCH@
 Version: @DEB_PYTHON3_V@
-Depends: python3.9
+Depends: python3.15
 Section: Scripting
 Priority: optional
 Description: Interpreted, interactive, object-oriented programming language.

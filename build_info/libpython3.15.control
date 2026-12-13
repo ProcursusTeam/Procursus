@@ -1,9 +1,9 @@
-Package: libpython3.9
+Package: libpython3.15
 Maintainer: @DEB_MAINTAINER@
 Architecture: @DEB_ARCH@
 Version: @DEB_PYTHON3_V@
-Conflicts: python3.9 (<< 3.9.5)
-Replaces: python3.9 (<< 3.9.5)
+Conflicts: python3.15 (<< 3.9.5)
+Replaces: python3.15 (<< 3.9.5)
 Depends: libncursesw6 (>= 6.0), libreadline8 (>= 8.0), libssl4, libffi8, liblzma5 (>= 5.2.5), libgdbm6, libintl8, firmware (>= 14.0) | libexpat1, libcrypt2
 Section: Libraries
 Priority: optional

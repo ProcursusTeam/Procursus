@@ -1,4 +1,4 @@
-Package: libpython3.9
+Package: libpython3.15
 Maintainer: @DEB_MAINTAINER@
 Architecture: @DEB_ARCH@
 Version: @DEB_PYTHON3_V@
