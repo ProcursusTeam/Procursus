@@ -1,4 +1,4 @@
-Package: libxml2
+Package: libxml2-16
 Version: @DEB_LIBXML2_V@
 Architecture: @DEB_ARCH@
 Maintainer: @DEB_MAINTAINER@

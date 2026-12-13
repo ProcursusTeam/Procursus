@@ -2,7 +2,7 @@ Package: python3-libxml2
 Version: @DEB_LIBXML2_V@
 Architecture: @DEB_ARCH@
 Maintainer: @DEB_MAINTAINER@
-Depends: python3, libxml2 (= @DEB_LIBXML2_V@)
+Depends: python3, libxml2-16 (= @DEB_LIBXML2_V@)
 Section: Python
 Priority: optional
 Description: Python3 bindings for the GNOME XML library

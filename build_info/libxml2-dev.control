@@ -2,7 +2,7 @@ Package: libxml2-dev
 Version: @DEB_LIBXML2_V@
 Architecture: @DEB_ARCH@
 Maintainer: @DEB_MAINTAINER@
-Depends: libxml2 (= @DEB_LIBXML2_V@), liblzma-dev
+Depends: libxml2-16 (= @DEB_LIBXML2_V@), liblzma-dev
 Section: Development
 Priority: optional
 Description: Development files for the GNOME XML library

@@ -2,7 +2,7 @@ Package: libxml2-utils
 Version: @DEB_LIBXML2_V@
 Architecture: @DEB_ARCH@
 Maintainer: @DEB_MAINTAINER@
-Depends: libxml2 (= @DEB_LIBXML2_V@), libncursesw6, libreadline8, liblzma5
+Depends: libxml2-16 (= @DEB_LIBXML2_V@), libncursesw6, libreadline8, liblzma5
 Section: Utilities
 Priority: optional
 Description: XML utilities
