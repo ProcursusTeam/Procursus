@@ -3,7 +3,7 @@ $(error Use the main Makefile)
 endif
 
 SUBPROJECTS     += glib2.0
-GLIB2.0_MAJOR_V := 2.78
+GLIB2.0_MAJOR_V := 2.91
 GLIB2.0_VERSION := $(GLIB2.0_MAJOR_V).0
 DEB_GLIB2.0_V   ?= $(GLIB2.0_VERSION)
 
@@ -14,6 +14,7 @@ glib2.0-setup: setup
 	mkdir -p $(BUILD_WORK)/glib2.0/build
 	echo -e "[host_machine]\n \
 	system = 'darwin'\n \
+	subsystem = '$(PLATFORM)'\n \
 	cpu_family = '$(shell echo $(GNU_HOST_TRIPLE) | cut -d- -f1)'\n \
 	cpu = '$(MEMO_ARCH)'\n \
 	endian = 'little'\n \
@@ -35,7 +36,7 @@ glib2.0:
 	@echo "Using previously built glib2.0."
 else
 glib2.0: glib2.0-setup gettext pcre2 libffi
-	cd $(BUILD_WORK)/glib2.0/build && meson \
+	cd $(BUILD_WORK)/glib2.0/build && meson setup \
 		--cross-file cross.txt \
 		-Ddtrace=false \
 		-Dbsymbolic_functions=false \
