@@ -3,7 +3,7 @@ $(error Use the main Makefile)
 endif
 
 SUBPROJECTS    += ffmpeg
-FFMPEG_VERSION := 9.0.2
+FFMPEG_VERSION := 9.1
 DEB_FFMPEG_V   ?= $(FFMPEG_VERSION)
 
 ffmpeg-setup: setup
