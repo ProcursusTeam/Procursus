@@ -3,7 +3,7 @@ $(error Use the main Makefile)
 endif
 
 SUBPROJECTS     += doxygen
-DOXYGEN_VERSION := 1.9.5
+DOXYGEN_VERSION := 1.18.0
 DEB_DOXYGEN_V   ?= $(DOXYGEN_VERSION)
 
 doxygen-setup: setup
