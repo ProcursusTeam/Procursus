@@ -2,7 +2,7 @@ Package: libpsl5
 Version: @DEB_LIBPSL_V@
 Architecture: @DEB_ARCH@
 Maintainer: @DEB_MAINTAINER@
-Depends: libidn2-0, libunistring2
+Depends: libidn2-0, libunistring5
 Section: Libraries
 Priority: optional
 Homepage: https://rockdaboot.github.io/libpsl
