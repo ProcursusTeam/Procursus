@@ -3,7 +3,7 @@ $(error Use the main Makefile)
 endif
 
 SUBPROJECTS   += gpgme
-GPGME_VERSION := 1.23.2
+GPGME_VERSION := 2.3.1
 DEB_GPGME_V   ?= $(GPGME_VERSION)
 
 gpgme-setup: setup
@@ -26,7 +26,6 @@ gpgme: gpgme-setup gnupg libassuan libgpg-error
 		--disable-gpg-test \
 		--disable-gpgsm-test \
 		--disable-g13-test
-	+printf 'all:\nclean:\ninstall:\n.PHONY: all clean install\n' > $(BUILD_WORK)/gpgme/lang/python/tests/Makefile
 	+$(MAKE) -C $(BUILD_WORK)/gpgme \
 		CPATH="$(BUILD_BASE)$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include:$(TARGET_SYSROOT)/usr/include"
 	+$(MAKE) -C $(BUILD_WORK)/gpgme install \
@@ -37,33 +36,29 @@ endif
 
 gpgme-package: gpgme-stage
 	# gpgme.mk Package Structure
-	rm -rf $(BUILD_DIST)/libgpgme{11,-dev,pp6,pp-dev}
-	mkdir -p $(BUILD_DIST)/libgpgme11/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/lib \
+	rm -rf $(BUILD_DIST)/libgpgme{45,-dev}
+	mkdir -p $(BUILD_DIST)/libgpgme45/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/lib \
 			$(BUILD_DIST)/libgpgme-dev/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/{lib,include} \
 			$(BUILD_DIST)/libgpgmepp6/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/lib \
 			$(BUILD_DIST)/libgpgmepp-dev/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/{lib,include}
 
-	# gpgme.mk Prep gpgme
-	cp -a $(BUILD_STAGE)/gpgme/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/lib/libgpgme.11.dylib $(BUILD_DIST)/libgpgme11/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/lib
+	# gpgme.mk Prep libgpgme45
+	cp -a $(BUILD_STAGE)/gpgme/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/lib/libgpgme.45.dylib $(BUILD_DIST)/libgpgme45/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/lib
+
+	# gpgme.mk Prep libgpgme-dev
 	cp -a $(BUILD_STAGE)/gpgme/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/{bin,share} $(BUILD_DIST)/libgpgme-dev/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/
 	cp -a $(BUILD_STAGE)/gpgme/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include/gpgme.h $(BUILD_DIST)/libgpgme-dev/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include
 	cp -a $(BUILD_STAGE)/gpgme/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/lib/{libgpgme.dylib,pkgconfig} $(BUILD_DIST)/libgpgme-dev/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/lib
-	cp -a $(BUILD_STAGE)/gpgme/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/lib/libgpgmepp.6.dylib $(BUILD_DIST)/libgpgmepp6/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/lib
-	cp -a $(BUILD_STAGE)/gpgme/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include/gpgme++ $(BUILD_DIST)/libgpgmepp-dev/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include
-	cp -a $(BUILD_STAGE)/gpgme/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/lib/{libgpgmepp.dylib,cmake} $(BUILD_DIST)/libgpgmepp-dev/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/lib
 
 	# gpgme.mk Sign
 	$(call SIGN,libgpgme-dev,general.xml)
-	$(call SIGN,libgpgme11,general.xml)
-	$(call SIGN,libgpgmepp6,general.xml)
+	$(call SIGN,libgpgme45,general.xml)
 
 	# gpgme.mk Make .debs
-	$(call PACK,libgpgme11,DEB_GPGME_V)
+	$(call PACK,libgpgme45,DEB_GPGME_V)
 	$(call PACK,libgpgme-dev,DEB_GPGME_V)
-	$(call PACK,libgpgmepp6,DEB_GPGME_V)
-	$(call PACK,libgpgmepp-dev,DEB_GPGME_V)
 
 	# gpgme.mk Build cleanup
-	rm -rf $(BUILD_DIST)/libgpgme{11,-dev,pp6,pp-dev}
+	rm -rf $(BUILD_DIST)/libgpgme{45,-dev}
 
 .PHONY: gpgme gpgme-package
