@@ -3,7 +3,7 @@ $(error Use the main Makefile)
 endif
 
 SUBPROJECTS               += libyaml-tiny-perl
-LIBYAML-TINY-PERL_VERSION := 1.73
+LIBYAML-TINY-PERL_VERSION := 1.78
 DEB_LIBYAML-TINY-PERL_V   ?= $(LIBYAML-TINY-PERL_VERSION)
 
 libyaml-tiny-perl-setup: setup
