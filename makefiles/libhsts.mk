@@ -9,6 +9,7 @@ DEB_LIBHSTS_V   ?= $(LIBHSTS_VERSION)
 libhsts-setup: setup
 	$(call DOWNLOAD_FILES,$(BUILD_SOURCE),https://gitlab.com/rockdaboot/libhsts/-/archive/libhsts-$(LIBHSTS_VERSION)/libhsts-libhsts-$(LIBHSTS_VERSION).tar.gz)
 	$(call EXTRACT_TAR,libhsts-libhsts-$(LIBHSTS_VERSION).tar.gz,libhsts-libhsts-$(LIBHSTS_VERSION),libhsts)
+	sed -i -e '/AX_CHECK_COMPILE_FLAG/d' -e 's/\[AM_GNU_GETTEXT_VERSION\]/[AM_GNU_GET][TEXT_VERSION]/g' $(BUILD_WORK)/libhsts/configure.ac
 
 ifneq ($(wildcard $(BUILD_WORK)/libhsts/.build_complete),)
 libhsts:
