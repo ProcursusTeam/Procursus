@@ -49,7 +49,7 @@ sqlite3-package: sqlite3-stage
 	cp -a $(BUILD_STAGE)/sqlite3/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/bin/lemon $(BUILD_DIST)/lemon/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/bin
 
 	# sqlite3.mk Prep libsqlite3-1
-	cp -a $(BUILD_STAGE)/sqlite3/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/lib/libsqlite3.1.dylib $(BUILD_DIST)/libsqlite3-1/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/lib
+	cp -a $(BUILD_STAGE)/sqlite3/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/lib/libsqlite3.*.dylib $(BUILD_DIST)/libsqlite3-1/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/lib
 
 	# sqlite3.mk Prep libsqlite3-dev
 	cp -a $(BUILD_STAGE)/sqlite3/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include $(BUILD_DIST)/libsqlite3-dev/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)
