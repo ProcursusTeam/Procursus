@@ -15,9 +15,11 @@ ifneq ($(wildcard $(BUILD_WORK)/libevent/.build_complete),)
 libevent:
 	@echo "Using previously built libevent."
 else
+# Remove CMake version override after next release.
 libevent: libevent-setup openssl
 	cd $(BUILD_WORK)/libevent && cmake . \
 		$(DEFAULT_CMAKE_FLAGS) \
+		-DCMAKE_POLICY_VERSION_MINIMUM=3.15 \
 		-DEVENT__LIBRARY_TYPE:STRING=BOTH \
 		.
 	+$(MAKE) -C $(BUILD_WORK)/libevent install \
