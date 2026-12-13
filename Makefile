@@ -1159,7 +1159,7 @@ ifneq ($(call HAS_COMMAND,po4a),1)
 $(error Install po4a)
 endif
 
-PATH := $(BUILD_TOOLS):$(PATH)
+PATH := $(MEMO_PATH_OVERRIDE):$(BUILD_TOOLS):$(PATH)
 
 MAKEFLAGS += --no-print-directory
 
