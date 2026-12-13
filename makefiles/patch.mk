@@ -3,7 +3,7 @@ $(error Use the main Makefile)
 endif
 
 SUBPROJECTS   += patch
-PATCH_VERSION := 2.7.6
+PATCH_VERSION := 2.8.1
 DEB_PATCH_V   ?= $(PATCH_VERSION)
 
 ifneq (,$(findstring darwin,$(MEMO_TARGET)))
