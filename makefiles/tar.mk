@@ -29,7 +29,7 @@ tar: tar-setup
 else
 tar: tar-setup gettext
 endif
-	cd $(BUILD_WORK)/tar && ./configure -C \
+	cd $(BUILD_WORK)/tar && autoreconf -fi && ./configure -C \
 		$(DEFAULT_CONFIGURE_FLAGS) \
 		$(TAR_CONFIGURE_ARGS)
 	+$(MAKE) -C $(BUILD_WORK)/tar
