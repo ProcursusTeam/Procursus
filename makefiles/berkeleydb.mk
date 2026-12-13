@@ -22,7 +22,7 @@ berkeleydb: berkeleydb-setup gettext openssl
 		sed -i 's/NULLCMD/PEARCMD/g' $(BUILD_WORK)/berkeleydb/dist/configure && \
 		sed -i 's/NULL/((void*)0)/g' $(BUILD_WORK)/berkeleydb/dist/configure
 	# LTO off here because enabling it causes ld-prime to crash
-	cd $(BUILD_WORK)/berkeleydb/build_unix && CFLAGS="$(patsubst -flto=thin,,$(CFLAGS) -Wno-int-conversion)" \
+	cd $(BUILD_WORK)/berkeleydb/build_unix && CFLAGS="$(patsubst -flto=thin,,$(CFLAGS) -Wno-int-conversion -std=gnu17)" \
 		CXXFLAGS="$(patsubst -flto=thin,,$(CXXFLAGS) -Wno-int-conversion)" ../dist/configure \
 		$(DEFAULT_CONFIGURE_FLAGS) \
 		--includedir=$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/include/db181 \
