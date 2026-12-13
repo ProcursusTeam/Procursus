@@ -3,7 +3,7 @@ $(error Use the main Makefile)
 endif
 
 SUBPROJECTS                += libpod-parser-perl
-LIBPOD-PARSER-PERL_VERSION := 1.63
+LIBPOD-PARSER-PERL_VERSION := 1.67
 DEB_LIBPOD-PARSER-PERL_V   ?= $(LIBPOD-PARSER-PERL_VERSION)
 
 libpod-parser-perl-setup: setup
