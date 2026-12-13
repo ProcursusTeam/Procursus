@@ -3,7 +3,7 @@ $(error Use the main Makefile)
 endif
 
 SUBPROJECTS   += libksba
-KSBA_VERSION  := 1.8.0
+KSBA_VERSION  := 1.9.2
 DEB_KSBA_V    ?= $(KSBA_VERSION)
 
 libksba-setup: setup
