@@ -1,0 +1,13 @@
+Package: libngtcp2-crypto-ossl0
+Version: @DEB_NGTCP2_V@
+Architecture: @DEB_ARCH@
+Maintainer: @DEB_MAINTAINER@
+Depends: libssl4 (>= 4.0.3)
+Section: Libraries
+Priority: standard
+Homepage: https://nghttp2.org/ngtcp2/
+Description: implementation of QUIC protocol (OpenSSL library)
+ ngtcp2 project is an effort to implement QUIC protocol which is
+ now being discussed in IETF QUICWG for its standardization.
+ .
+ This package contains the shared library for the OpenSSL backend.
