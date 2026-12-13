@@ -3,8 +3,8 @@ $(error Use the main Makefile)
 endif
 
 SUBPROJECTS        += fakeroot
-FAKEROOT_VERSION   := 1.31
-DEB_FAKEROOT_V     ?= $(FAKEROOT_VERSION)-1
+FAKEROOT_VERSION   := 2.1.4
+DEB_FAKEROOT_V     ?= $(FAKEROOT_VERSION)
 
 ### mknodat introduced in iOS 16
 
@@ -13,9 +13,8 @@ FAKEROOT_CONFIGURE_FLAGS := ac_cv_func_mknodat=no
 endif
 
 fakeroot-setup: setup
-	$(call DOWNLOAD_FILES,$(BUILD_SOURCE),https://deb.debian.org/debian/pool/main/f/fakeroot/fakeroot_$(FAKEROOT_VERSION).orig.tar.gz)
-	$(call EXTRACT_TAR,fakeroot_$(FAKEROOT_VERSION).orig.tar.gz,fakeroot-$(FAKEROOT_VERSION),fakeroot)
-	$(call DO_PATCH,fakeroot,fakeroot,-p1)
+	$(call DOWNLOAD_FILES,$(BUILD_SOURCE),https://deb.debian.org/debian/pool/main/f/fakeroot/fakeroot_$(FAKEROOT_VERSION).orig.tar.xz)
+	$(call EXTRACT_TAR,fakeroot_$(FAKEROOT_VERSION).orig.tar.xz,fakeroot-$(FAKEROOT_VERSION),fakeroot)
 	sed -i 's/SOL_TCP/IPPROTO_TCP/g' $(BUILD_WORK)/fakeroot/communicate.c
 
 ifneq ($(wildcard $(BUILD_WORK)/fakeroot/.build_complete),)
