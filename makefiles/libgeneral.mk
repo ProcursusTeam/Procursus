@@ -3,9 +3,9 @@ $(error Use the main Makefile)
 endif
 
 SUBPROJECTS        += libgeneral
-LIBGENERAL_VERSION := 56
-LIBGENERAL_COMMIT  := e0d98cbeedece5d62e3e9432c3ed37cd87da5338
-DEB_LIBGENERAL_V   ?= $(LIBGENERAL_VERSION)-1
+LIBGENERAL_VERSION := 93
+LIBGENERAL_COMMIT  := 7b9aa03a9d25a98f1bcc0164affd722d5e0c275d
+DEB_LIBGENERAL_V   ?= $(LIBGENERAL_VERSION)
 
 libgeneral-setup: setup
 	$(call GITHUB_ARCHIVE,tihmstar,libgeneral,$(LIBGENERAL_VERSION),$(LIBGENERAL_VERSION))
