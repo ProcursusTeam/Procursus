@@ -3,7 +3,7 @@ $(error Use the main Makefile)
 endif
 
 SUBPROJECTS    += libzip
-LIBZIP_VERSION := 1.9.2
+LIBZIP_VERSION := 1.12.1
 DEB_LIBZIP_V   ?= $(LIBZIP_VERSION)
 
 libzip-setup: setup
