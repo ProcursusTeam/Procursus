@@ -12,10 +12,10 @@ nyuszika7h-keyring:
 nyuszika7h-keyring-package: nyuszika7h-keyring-stage
 	# nyuszika7h-keyring.mk Package Structure
 	rm -rf $(BUILD_DIST)/nyuszika7h-keyring
-	mkdir -p $(BUILD_DIST)/nyuszika7h-keyring/$(MEMO_PREFIX)/usr/share/keyrings
+	mkdir -p $(BUILD_DIST)/nyuszika7h-keyring/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/keyrings
 
 	# nyuszika7h-keyring.mk Prep nyuszika7h-keyring
-	cp -a $(BUILD_MISC)/keyrings/nyuszika7h/nyuszika7h.gpg $(BUILD_DIST)/nyuszika7h-keyring/$(MEMO_PREFIX)/usr/share/keyrings
+	cp -a $(BUILD_MISC)/keyrings/nyuszika7h/nyuszika7h.gpg $(BUILD_DIST)/nyuszika7h-keyring/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/keyrings
 
 	# nyuszika7h-keyring.mk Make .debs
 	$(call PACK,nyuszika7h-keyring,DEB_NYUSZIKA7H_KEYRING_V)

@@ -11,8 +11,8 @@ keyring:
 	@echo "Using previously built keyring."
 else
 keyring: setup
-	mkdir -p $(BUILD_STAGE)/keyring/$(MEMO_PREFIX)/usr/share/keyrings
-	cp -a $(BUILD_MISC)/keyrings/procursus/memo.gpg $(BUILD_STAGE)/keyring/$(MEMO_PREFIX)/usr/share/keyrings
+	mkdir -p $(BUILD_STAGE)/keyring/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/keyrings
+	cp -a $(BUILD_MISC)/keyrings/procursus/memo.gpg $(BUILD_STAGE)/keyring/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/keyrings
 	$(call AFTER_BUILD)
 endif
 

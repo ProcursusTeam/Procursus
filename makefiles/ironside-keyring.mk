@@ -12,10 +12,10 @@ ironside-keyring:
 ironside-keyring-package: ironside-keyring-stage
 	# ironside-keyring.mk Package Structure
 	rm -rf $(BUILD_DIST)/ironside-keyring
-	mkdir -p $(BUILD_DIST)/ironside-keyring/$(MEMO_PREFIX)/usr/share/keyrings
+	mkdir -p $(BUILD_DIST)/ironside-keyring/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/keyrings
 
 	# ironside-keyring.mk Prep ironside-keyring
-	cp -a $(BUILD_MISC)/keyrings/ironside/ironside.gpg $(BUILD_DIST)/ironside-keyring/$(MEMO_PREFIX)/usr/share/keyrings
+	cp -a $(BUILD_MISC)/keyrings/ironside/ironside.gpg $(BUILD_DIST)/ironside-keyring/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/keyrings
 
 	# ironside-keyring.mk Make .debs
 	$(call PACK,ironside-keyring,DEB_IRONSIDE_KEYRING_V)

@@ -11,8 +11,8 @@ sunchipnacho-keyring:
 	@echo "Using previously built sunchipnacho-keyring."
 else
 sunchipnacho-keyring: setup
-	mkdir -p $(BUILD_STAGE)/sunchipnacho-keyring/$(MEMO_PREFIX)/usr/share/keyrings
-	cp -a $(BUILD_MISC)/keyrings/sunchipnacho/sunchipnacho.gpg $(BUILD_STAGE)/sunchipnacho-keyring/$(MEMO_PREFIX)/usr/share/keyrings
+	mkdir -p $(BUILD_STAGE)/sunchipnacho-keyring/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/keyrings
+	cp -a $(BUILD_MISC)/keyrings/sunchipnacho/sunchipnacho.gpg $(BUILD_STAGE)/sunchipnacho-keyring/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/keyrings
 	$(call AFTER_BUILD)
 endif
 

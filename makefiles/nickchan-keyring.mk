@@ -12,10 +12,10 @@ nickchan-keyring:
 nickchan-keyring-package: nickchan-keyring-stage
 	# nickchan-keyring.mk Package Structure
 	rm -rf $(BUILD_DIST)/nickchan-keyring
-	mkdir -p $(BUILD_DIST)/nickchan-keyring/$(MEMO_PREFIX)/usr/share/keyrings
+	mkdir -p $(BUILD_DIST)/nickchan-keyring/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/keyrings
 
 	# nickchan-keyring.mk Prep nickchan-keyring
-	cp -a $(BUILD_MISC)/keyrings/nickchan/nickchan{,-table}.gpg $(BUILD_DIST)/nickchan-keyring/$(MEMO_PREFIX)/usr/share/keyrings
+	cp -a $(BUILD_MISC)/keyrings/nickchan/nickchan{,-table}.gpg $(BUILD_DIST)/nickchan-keyring/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/keyrings
 
 	# nickchan-keyring.mk Make .debs
 	$(call PACK,nickchan-keyring,DEB_NICKCHAN_KEYRING_V)

@@ -12,10 +12,10 @@ utm-keyring:
 utm-keyring-package:
 	# utm-keyring.mk Package Structure
 	rm -rf $(BUILD_DIST)/utm-keyring
-	mkdir -p $(BUILD_DIST)/utm-keyring/$(MEMO_PREFIX)/usr/share/keyrings
+	mkdir -p $(BUILD_DIST)/utm-keyring/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/keyrings
 
 	# utm-keyring.mk Prep utm-keyring
-	cp -a $(BUILD_MISC)/keyrings/utm/utm.gpg $(BUILD_DIST)/utm-keyring/$(MEMO_PREFIX)/usr/share/keyrings
+	cp -a $(BUILD_MISC)/keyrings/utm/utm.gpg $(BUILD_DIST)/utm-keyring/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/keyrings
 
 	# utm-keyring.mk Make .debs
 	$(call PACK,utm-keyring,DEB_UTM_KEYRING_V)

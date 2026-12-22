@@ -12,10 +12,10 @@ dhinakg-keyring:
 dhinakg-keyring-package: dhinakg-keyring-stage
 	# dhinakg-keyring.mk Package Structure
 	rm -rf $(BUILD_DIST)/dhinakg-keyring
-	mkdir -p $(BUILD_DIST)/dhinakg-keyring/$(MEMO_PREFIX)/usr/share/keyrings
+	mkdir -p $(BUILD_DIST)/dhinakg-keyring/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/keyrings
 
 	# dhinakg-keyring.mk Prep dhinakg-keyring
-	cp -a $(BUILD_MISC)/keyrings/dhinakg/dhinakg.gpg $(BUILD_DIST)/dhinakg-keyring/$(MEMO_PREFIX)/usr/share/keyrings
+	cp -a $(BUILD_MISC)/keyrings/dhinakg/dhinakg.gpg $(BUILD_DIST)/dhinakg-keyring/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/keyrings
 
 	# dhinakg-keyring.mk Make .debs
 	$(call PACK,dhinakg-keyring,DEB_DHINAKG_KEYRING_V)

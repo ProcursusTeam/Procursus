@@ -12,10 +12,10 @@ tale-keyring:
 tale-keyring-package: tale-keyring-stage
 	# tale-keyring.mk Package Structure
 	rm -rf $(BUILD_DIST)/tale-keyring
-	mkdir -p $(BUILD_DIST)/tale-keyring/$(MEMO_PREFIX)/usr/share/keyrings
+	mkdir -p $(BUILD_DIST)/tale-keyring/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/keyrings
 
 	# tale-keyring.mk Prep tale-keyring
-	cp -a $(BUILD_MISC)/keyrings/tale/{tale,tale-legacy,cherimoya}.gpg $(BUILD_DIST)/tale-keyring/$(MEMO_PREFIX)/usr/share/keyrings
+	cp -a $(BUILD_MISC)/keyrings/tale/{tale,tale-legacy,cherimoya}.gpg $(BUILD_DIST)/tale-keyring/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/keyrings
 
 	# tale-keyring.mk Make .debs
 	$(call PACK,tale-keyring,DEB_TALE_KEYRING_V)

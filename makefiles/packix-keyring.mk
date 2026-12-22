@@ -12,10 +12,10 @@ packix-keyring:
 packix-keyring-package: packix-keyring-stage
 	# packix-keyring.mk Package Structure
 	rm -rf $(BUILD_DIST)/packix-keyring
-	mkdir -p $(BUILD_DIST)/packix-keyring/$(MEMO_PREFIX)/usr/share/keyrings
+	mkdir -p $(BUILD_DIST)/packix-keyring/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/keyrings
 
 	# packix-keyring.mk Prep packix-keyring
-	cp -a $(BUILD_MISC)/keyrings/packix/packix.gpg $(BUILD_DIST)/packix-keyring/$(MEMO_PREFIX)/usr/share/keyrings
+	cp -a $(BUILD_MISC)/keyrings/packix/packix.gpg $(BUILD_DIST)/packix-keyring/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/keyrings
 
 	# packix-keyring.mk Make .debs
 	$(call PACK,packix-keyring,DEB_PACKIX_KEYRING_V)

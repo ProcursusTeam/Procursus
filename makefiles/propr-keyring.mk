@@ -12,10 +12,10 @@ propr-keyring:
 propr-keyring-package: propr-keyring-stage
 	# propr-keyring.mk Package Structure
 	rm -rf $(BUILD_DIST)/propr-keyring
-	mkdir -p $(BUILD_DIST)/propr-keyring/$(MEMO_PREFIX)/usr/share/keyrings
+	mkdir -p $(BUILD_DIST)/propr-keyring/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/keyrings
 
 	# propr-keyring.mk Prep propr-keyring
-	cp -a $(BUILD_MISC)/keyrings/propr/propr.gpg $(BUILD_DIST)/propr-keyring/$(MEMO_PREFIX)/usr/share/keyrings
+	cp -a $(BUILD_MISC)/keyrings/propr/propr.gpg $(BUILD_DIST)/propr-keyring/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/keyrings
 
 	# propr-keyring.mk Make .debs
 	$(call PACK,propr-keyring,DEB_PROPR_KEYRING_V)

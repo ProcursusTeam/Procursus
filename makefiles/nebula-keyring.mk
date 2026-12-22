@@ -12,10 +12,10 @@ nebula-keyring:
 nebula-keyring-package: nebula-keyring-stage
 	# nebula-keyring.mk Package Structure
 	rm -rf $(BUILD_DIST)/nebula-keyring
-	mkdir -p $(BUILD_DIST)/nebula-keyring/$(MEMO_PREFIX)/usr/share/keyrings
+	mkdir -p $(BUILD_DIST)/nebula-keyring/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/keyrings
 
 	# nebula-keyring.mk Prep nebula-keyring
-	cp -a $(BUILD_MISC)/keyrings/nebula/nebula.gpg $(BUILD_DIST)/nebula-keyring/$(MEMO_PREFIX)/usr/share/keyrings
+	cp -a $(BUILD_MISC)/keyrings/nebula/nebula.gpg $(BUILD_DIST)/nebula-keyring/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/keyrings
 
 	# nebula-keyring.mk Make .debs
 	$(call PACK,nebula-keyring,DEB_NEBULA_KEYRING_V)

@@ -12,10 +12,10 @@ deon-keyring:
 deon-keyring-package: deon-keyring-stage
 	# deon-keyring.mk Package Structure
 	rm -rf $(BUILD_DIST)/deon-keyring
-	mkdir -p $(BUILD_DIST)/deon-keyring/$(MEMO_PREFIX)/usr/share/keyrings
+	mkdir -p $(BUILD_DIST)/deon-keyring/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/keyrings
 
 	# deon-keyring.mk Prep deon-keyring
-	cp -a $(BUILD_MISC)/keyrings/deon/deontw.gpg $(BUILD_DIST)/deon-keyring/$(MEMO_PREFIX)/usr/share/keyrings
+	cp -a $(BUILD_MISC)/keyrings/deon/deontw.gpg $(BUILD_DIST)/deon-keyring/$(MEMO_PREFIX)$(MEMO_SUB_PREFIX)/share/keyrings
 
 	# deon-keyring.mk Make .debs
 	$(call PACK,deon-keyring,DEB_DEON_KEYRING_V)
