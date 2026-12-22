@@ -3,12 +3,15 @@ $(error Use the main Makefile)
 endif
 
 SUBPROJECTS += pzb
-PZB_VERSION := 36
-DEB_PZB_V   ?= $(PZB_VERSION)-1
+PZB_VERSION := 48
+PZB_COMMIT  := 611a3dfa2c84281c32b947a739fb77f44408b8ac
+DEB_PZB_V   ?= $(PZB_VERSION)
 
 pzb-setup: setup
 	$(call GITHUB_ARCHIVE,tihmstar,partialZipBrowser,$(PZB_VERSION),$(PZB_VERSION))
 	$(call EXTRACT_TAR,partialZipBrowser-$(PZB_VERSION).tar.gz,partialZipBrowser-$(PZB_VERSION),pzb)
+	sed -i 's/git rev\-list \-\-count HEAD/printf ${PZB_VERSION}/g' $(BUILD_WORK)/pzb/configure.ac
+	sed -i 's/git rev\-parse HEAD/printf ${PZB_COMMIT}/g' $(BUILD_WORK)/pzb/configure.ac
 
 ifneq ($(wildcard $(BUILD_WORK)/pzb/.build_complete),)
 pzb:
